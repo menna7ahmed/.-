@@ -1,0 +1,526 @@
+<link rel="icon" type="image/png" sizes="32x32" href="image.png">
+<link rel="apple-touch-icon" href="image.png">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عن المعهد | المعهد التكنولوجي بالأقصر</title>
+<!-- Bootstrap 5 RTL -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- خط Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    padding-top: 90px;
+    background: #0a0f1e;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+/* إضافة حركة heartbeat */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+/* -------------------- النافبار -------------------- */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.6rem 1rem;
+}
+.navbar-custom.container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-brand {
+    order: 1;
+    margin-right: 0;
+    margin-left:0;
+    gap: 0;
+}
+.navbar-collapse{
+    order: 2;
+    flex-grow: 0;
+}
+.navbar-nav {
+    margin-right: auto;
+    margin-left: 0;
+}
+.lang-switch{
+    order: 3;
+    margin-left: 15px;
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 0 6px;
+    padding: 8px 20px !important;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+.navbar-custom .nav-link:hover i {
+    transform: scale(1.05);
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link.active i {
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-3px);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+    box-shadow: 0 0 10px rgba(0,65,75,0.2);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.lang-switch {
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-toggler {
+    background-color: #eef2f7;
+    border: 1px solid #b0c4de;
+}
+.navbar-toggler-icon {
+    filter: invert(0.3);
+}
+/* -------------------- باقي التنسيقات -------------------- */
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.page-header .badge-glow {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-weight: 800;
+    color: #ffffff;
+}
+.page-header .badge-glow i {
+    color: #ffaa33;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.3));
+}
+.hero-title {
+    font-weight: 900;
+    background: linear-gradient(125deg, #ffffff, #cceeff, #88ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.8rem;
+}
+.hero-sub {
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.4);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-block;
+    color: #f0f9ff;
+}
+.glass-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(14px);
+    border-radius: 48px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(0,160,224,0.3);
+    transition: 0.3s;
+}
+.glass-card:hover {
+    background: white;
+    border-color: #ffaa33;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #0a5f8a, #0088cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1.2rem;
+    border-right: 5px solid #ffaa33;
+    padding-right: 15px;
+}
+.section-title i,
+.glass-card h2 i,
+.glass-card h4 i,
+.stat-item i,
+footer i,
+#addressText i,
+.director-card i,
+.badge-glow i,
+.navbar-custom .nav-link i,
+.lang-switch i,
+.footer i,
+.hero-sub i {
+    color: #ffaa33 !important;
+}
+.stat-item i {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+a i, p i, .stat-number + i {
+    color: #ffaa33;
+}
+.director-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+}
+.director-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffaa33;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0,100,150,0.08);
+    border-radius: 32px;
+    transition: 0.2s;
+}
+.stat-item:hover {
+    background: rgba(255,170,51,0.1);
+    transform: translateY(-5px);
+}
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #ffaa33;
+}
+.stat-label {
+    color: #2a6285;
+    font-weight: 600;
+}
+footer {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    margin-top: 70px;
+    padding: 30px 0 25px;
+    border-top: 1px solid rgba(0,100,150,0.2);
+    text-align: center;
+    color: #1f4a6e;
+}
+footer i {
+    color: #ffaa33 !important;
+}
+@media (max-width: 992px) {
+    .navbar-custom .nav-link {
+        white-space: normal;
+        padding: 8px 18px !important;
+    }
+    .navbar-nav {
+        margin-right: 0;
+    }
+    .navbar-brand {
+        margin-left: 0;
+    }
+}
+@media (max-width: 768px) {
+    body { padding-top: 80px; }
+    .hero-title { font-size: 2rem; }
+    .director-img { width: 100px; height: 100px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container"> 
+<a class="navbar-brand d-flex align-items-center" href="index.html" style="gap: 0;">
+<img src="image.png" alt="شعار المعهد" class="logo-img">
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" href="index.html" id="navHome"><i class="fas fa-home"></i> الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link" href="apply.html" id="navApply"><i class="fas fa-edit"></i> التقديم</a></li>
+<li class="nav-item"><a class="nav-link" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> المزايا</a></li>
+<li class="nav-item"><a class="nav-link" href="department.html" id="navDept"><i class="fas fa-layer-group"></i> الأقسام</a></li>
+<li class="nav-item"><a class="nav-link active" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> من نحن</a></li>
+<li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> الاسئلة الشائعة</a></li>
+</ul>
+</div>
+<div class="lang-switch" id="langToggle"><i class="fas fa-globe"></i> English</div>
+</div>
+</nav>
+
+<!-- محتوى صفحة عن المعهد -->
+<div class="container my-5">
+    <div class="page-header" data-aos="fade-down">
+        <div class="badge-glow"><i class="fas fa-landmark"></i> <span id="badgeText">نبذة عنا</span></div>
+        <h1 class="hero-title mt-3"><span id="titlePart1">عن</span> <span id="titlePart2" style="color:#88ccff;">المعهد التكنولوجي</span></h1>
+        <p class="hero-sub" id="subText">الأقصر – بوابة التكنولوجيا في صعيد مصر</p>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title"><i class="fas fa-align-right"></i> <span id="instituteWord">كلمة المعهد</span></h2>
+        <p style="color:#2a6285; font-size:1.1rem;" id="instituteText">يُعد المعهد التكنولوجي بالأقصر صرحاً تعليمياً متميزاً يهدف إلى إعداد كوادر فنية وتكنولوجية قادرة على المنافسة في سوق العمل المحلي والإقليمي. نتبنى أحدث المناهج الدراسية التي تجمع بين الجانب النظري والتطبيقات العملية، مع التركيز على التخصصات المستقبلية مثل الذكاء الاصطناعي، نظم المعلومات الجغرافية، والضيافة الجوية.</p>
+    </div>
+
+    <div class="row g-4" data-aos="fade-up">
+        <div class="col-md-6">
+            <div class="glass-card h-100">
+                <h2 class="section-title"><i class="fas fa-eye"></i> <span id="visionTitle">رؤيتنا</span></h2>
+                <p style="color:#2a6285;" id="visionText">الريادة في إعداد خريجين متميزين تقنياً ومهنياً، قادرين على قيادة مسيرة التحول الرقمي والتنمية المستدامة في صعيد مصر وخارجه، مع الالتزام بالجودة والاعتماد الأكاديمي.</p>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="glass-card h-100">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> <span id="missionTitle">رسالتنا</span></h2>
+                <p style="color:#2a6285;" id="missionText">توفير بيئة تعليمية متطورة تعتمد على التكنولوجيا الحديثة، وتأهيل الكوادر البشرية من خلال برامج أكاديمية متوافقة مع معايير سوق العمل، وغرس قيم الإبداع والمسؤولية المجتمعية.</p>
+            </div>
+        </div>
+    </div>
+<br>
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title"><i class="fas fa-chalkboard-user"></i> <span id="deanTitle">رسالة عميد المعهد</span></h2>
+        <div>
+            <h4 style="color:#0a5f8a; font-weight:800;" id="deanName">د/ أحمد حسني</h4>
+            <p style="color:#2a6285;" id="deanMessage">"يسعدنا أن نرحب بكم في المعهد التكنولوجي بالأقصر، حيث نعمل على تقديم تعليم نوعي يواكب ثورة التكنولوجيا. نؤمن بأن شباب صعيد مصر يمتلكون المواهب والقدرات التي تؤهلهم ليكونوا قادة التغيير. نحن هنا لدعمكم وتزويدكم بالمهارات والمعرفة التي تضمن لكم مستقبلاً مهنياً مشرقاً."</p>
+        </div>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> <span id="achievementsTitle">إنجازاتنا بالأرقام</span></h2>
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">+40000</div><div class="stat-label" id="stat1Label">خريج</div></div>
+            <div class="stat-item"><div class="stat-number">55+</div><div class="stat-label" id="stat2Label">شركة شريكة</div></div>
+            <div class="stat-item"><div class="stat-number">3</div><div class="stat-label" id="stat3Label">تخصصات متميزة</div></div>
+            <div class="stat-item"><div class="stat-number">80%</div><div class="stat-label" id="stat4Label">نسبة التوظيف</div></div>
+        </div>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> <span id="locationTitle">موقعنا</span></h2>
+        <div style="border-radius: 24px; overflow: hidden;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3543.543206685607!2d32.648279!3d25.696930!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14492c1b4f6b7e3f%3A0x2b7c9a7e8f3a5d4c!2z2YXYsdmD2Ykg2YLYp9mG2YjYp9iMINin2YTYudin2YTZg9ipINmF2YjZiiDYp9mE2YXYqti52Iwg2KfZhNi52YbYp9ix2Iwg2YjYsdipINin2YTYp9mE2YrYp9mF2Kk!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+        <p class="mt-3" style="color:#2a6285;" id="addressText"><i class="fas fa-location-dot"></i> <strong>العنوان:</strong> الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</p>
+    </div>
+</div>
+
+<!-- ==================== Footer معدل (أيقونة الفيسبوك بدون نص مثل صفحة الأقسام) ==================== -->
+<footer class="footer-dark text-center">
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> <strong id="footerAddressText">الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p>
+            <i class="fas fa-phone"></i> <strong id="footerPhoneText">01550464202</strong> &nbsp; 
+            <i class="fab fa-whatsapp"></i> <strong id="footerWhatsappText">01017800290</strong> &nbsp; 
+            <a href="https://www.facebook.com/Luxor.Institute" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+        </p>
+        <div style="margin-top: 20px; display: flex; justify-content: center;">
+            <div style="font-size: 1.1rem; font-family: 'Georgia', 'Times New Roman', serif; display: inline-block; background: #1a1a2e; padding: 6px 18px; border-radius: 40px; box-shadow: 0 0 12px rgba(0,0,0,0.6); border: 1px solid #333a5c;">
+                <span style="color: #ff3333; font-size: 1.3rem; margin: 0 3px; animation: heartbeat 1s ease infinite; display: inline-block;">🎓♥</span>
+                <span style="color: #4a90e2; font-weight: bold;">Designed by </span>
+                <span style="color: #ffaa33; margin-left: 4px;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const translations = {
+        ar: {
+            navHome: "الرئيسية", navApply: "التقديم", navAdv: "المزايا", navDept: "الأقسام", navAbout: "من نحن", navContact: "تواصل معنا", navFAQ: "الاسئلة الشائعة",
+            badgeText: "نبذة عنا",
+            titlePart1: "عن", titlePart2: "المعهد التكنولوجي",
+            subText: "الأقصر – بوابة التكنولوجيا في صعيد مصر",
+            instituteWord: "كلمة المعهد",
+            instituteText: "يُعد المعهد التكنولوجي بالأقصر صرحاً تعليمياً متميزاً يهدف إلى إعداد كوادر فنية وتكنولوجية قادرة على المنافسة في سوق العمل المحلي والإقليمي. نتبنى أحدث المناهج الدراسية التي تجمع بين الجانب النظري والتطبيقات العملية، مع التركيز على التخصصات المستقبلية مثل الذكاء الاصطناعي، نظم المعلومات الجغرافية، والضيافة الجوية.",
+            visionTitle: "رؤيتنا",
+            visionText: "الريادة في إعداد خريجين متميزين تقنياً ومهنياً، قادرين على قيادة مسيرة التحول الرقمي والتنمية المستدامة في صعيد مصر وخارجه، مع الالتزام بالجودة والاعتماد الأكاديمي.",
+            missionTitle: "رسالتنا",
+            missionText: "توفير بيئة تعليمية متطورة تعتمد على التكنولوجيا الحديثة، وتأهيل الكوادر البشرية من خلال برامج أكاديمية متوافقة مع معايير سوق العمل، وغرس قيم الإبداع والمسؤولية المجتمعية.",
+            deanTitle: "رسالة عميد المعهد",
+            deanName: "د/ أحمد حسني",
+            deanMessage: "\"يسعدنا أن نرحب بكم في المعهد التكنولوجي بالأقصر، حيث نعمل على تقديم تعليم نوعي يواكب ثورة التكنولوجيا. نؤمن بأن شباب صعيد مصر يمتلكون المواهب والقدرات التي تؤهلهم ليكونوا قادة التغيير. نحن هنا لدعمكم وتزويدكم بالمهارات والمعرفة التي تضمن لكم مستقبلاً مهنياً مشرقاً.\"",
+            achievementsTitle: "إنجازاتنا بالأرقام",
+            stat1Label: "خريج", stat2Label: "شركة شريكة", stat3Label: "تخصصات متميزة", stat4Label: "نسبة التوظيف",
+            locationTitle: "موقعنا",
+            addressText: "<i class='fas fa-location-dot'></i> <strong>العنوان:</strong> الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين",
+            footerAddress: "الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290",
+            langToggleText: "English"
+        },
+        en: {
+            navHome: "Home", navApply: "Apply", navAdv: "Advantages", navDept: "Departments", navAbout: "About", navContact: "Contact", navFAQ: "FAQ",
+            badgeText: "About Us",
+            titlePart1: "About", titlePart2: "the Technological Institute",
+            subText: "Luxor – The Gateway to Technology in Upper Egypt",
+            instituteWord: "Institute's Message",
+            instituteText: "The Technological Institute in Luxor is a distinguished educational edifice aimed at preparing technical and technological cadres capable of competing in the local and regional job market. We adopt the latest curricula that combine theoretical aspects with practical applications, focusing on future specializations such as artificial intelligence, geographic information systems, and aviation hospitality.",
+            visionTitle: "Our Vision",
+            visionText: "To lead in preparing outstanding technical and professional graduates, capable of leading the digital transformation and sustainable development in Upper Egypt and beyond, with a commitment to quality and academic accreditation.",
+            missionTitle: "Our Mission",
+            missionText: "To provide an advanced educational environment based on modern technology, qualifying human cadres through academic programs aligned with labor market standards, and instilling values of creativity and social responsibility.",
+            deanTitle: "Dean's Message",
+            deanName: "Dr. Ahmed Hosni",
+            deanMessage: "\"We are pleased to welcome you to the Technological Institute in Luxor, where we work to provide quality education that keeps pace with the technology revolution. We believe that the youth of Upper Egypt possess the talents and abilities that qualify them to be leaders of change. We are here to support you and provide you with the skills and knowledge that guarantee a bright professional future.\"",
+            achievementsTitle: "Our Achievements in Numbers",
+            stat1Label: "Graduates", stat2Label: "Partner Companies", stat3Label: "Distinguished Specializations", stat4Label: "Employment Rate",
+            locationTitle: "Our Location",
+            addressText: "<i class='fas fa-location-dot'></i> <strong>Address:</strong> Luxor - Mansheyat Ahmed Orabi, next to Salah El-Din Mosque",
+            footerAddress: "Luxor - Mansheyat Ahmed Orabi, next to Salah El-Din Mosque",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290",
+            langToggleText: "العربية"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updateLanguage() {
+        const t = translations[currentLang];
+        // تحديث قائمة导航
+        document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> ${t.navHome}`;
+        document.getElementById('navApply').innerHTML = `<i class="fas fa-edit"></i> ${t.navApply}`;
+        document.getElementById('navAdv').innerHTML = `<i class="fas fa-gem"></i> ${t.navAdv}`;
+        document.getElementById('navDept').innerHTML = `<i class="fas fa-layer-group"></i> ${t.navDept}`;
+        document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> ${t.navAbout}`;
+        document.getElementById('navContact').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.navContact}`;
+        document.getElementById('navFAQ').innerHTML = `<i class="fas fa-question-circle"></i> ${t.navFAQ}`;
+        // الهيدر
+        document.getElementById('badgeText').innerText = t.badgeText;
+        document.getElementById('titlePart1').innerText = t.titlePart1;
+        document.getElementById('titlePart2').innerText = t.titlePart2;
+        document.getElementById('subText').innerText = t.subText;
+        // كلمة المعهد
+        document.getElementById('instituteWord').innerText = t.instituteWord;
+        document.getElementById('instituteText').innerText = t.instituteText;
+        // الرؤية والرسالة
+        document.getElementById('visionTitle').innerText = t.visionTitle;
+        document.getElementById('visionText').innerText = t.visionText;
+        document.getElementById('missionTitle').innerText = t.missionTitle;
+        document.getElementById('missionText').innerText = t.missionText;
+        // رسالة العميد
+        document.getElementById('deanTitle').innerText = t.deanTitle;
+        document.getElementById('deanName').innerText = t.deanName;
+        document.getElementById('deanMessage').innerText = t.deanMessage;
+        // الإنجازات
+        document.getElementById('achievementsTitle').innerHTML = `<i class="fas fa-chart-line"></i> ${t.achievementsTitle}`;
+        document.getElementById('stat1Label').innerText = t.stat1Label;
+        document.getElementById('stat2Label').innerText = t.stat2Label;
+        document.getElementById('stat3Label').innerText = t.stat3Label;
+        document.getElementById('stat4Label').innerText = t.stat4Label;
+        // الموقع
+        document.getElementById('locationTitle').innerHTML = `<i class="fas fa-map-marked-alt"></i> ${t.locationTitle}`;
+        document.getElementById('addressText').innerHTML = t.addressText;
+        // الفوتر
+        document.getElementById('footerAddressText').innerText = t.footerAddress;
+        document.getElementById('footerPhoneText').innerText = t.footerPhone;
+        document.getElementById('footerWhatsappText').innerText = t.footerWhatsapp;
+        // زر اللغة مع أيقونة ونص ديناميكي
+        document.getElementById('langToggle').innerHTML = `<i class="fas fa-globe"></i> ${t.langToggleText}`;
+        // ضبط اتجاه الصفحة ولغة html
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', currentLang);
+        document.body.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.body.style.textAlign = currentLang === 'ar' ? 'right' : 'left';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    });
+
+    updateLanguage();
+</script>
+</body>
+</html>

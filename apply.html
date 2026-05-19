@@ -1,0 +1,711 @@
+<link rel="icon" type="image/png" sizes="32x32" href="image.png">
+<link rel="apple-touch-icon" href="image.png">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+<title>التقديم | المعهد التكنولوجي بالأقصر</title>
+<!-- Bootstrap 5 RTL -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- خط Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    padding-top: 90px;
+    background: #0a0f1e;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+
+/* ========== تصغير ذكي للموبايل (نفس شكل اللاب) ========== */
+@media (max-width: 768px) {
+    body {
+        font-size: 13px;
+    }
+    
+    .apply-header .badge-glow {
+        padding: 4px 12px !important;
+        font-size: 0.7rem !important;
+    }
+    
+    .hero-title {
+        font-size: 1.4rem !important;
+    }
+    
+    .hero-sub {
+        font-size: 0.7rem !important;
+        padding: 4px 12px !important;
+    }
+    
+    .glass-form {
+        padding: 1rem !important;
+        border-radius: 28px !important;
+    }
+    
+    .glass-form h3 {
+        font-size: 1.1rem !important;
+    }
+    
+    .form-floating label {
+        font-size: 0.75rem !important;
+    }
+    
+    .form-control, .form-select {
+        font-size: 0.8rem !important;
+        padding: 8px 15px !important;
+    }
+    
+    .btn-submit {
+        font-size: 0.85rem !important;
+        padding: 8px 16px !important;
+    }
+    
+    .info-card {
+        padding: 0.8rem !important;
+        gap: 8px !important;
+    }
+    
+    .info-card i {
+        font-size: 1.4rem !important;
+    }
+    
+    .info-card h5 {
+        font-size: 0.85rem !important;
+    }
+    
+    .info-card p {
+        font-size: 0.7rem !important;
+    }
+    
+    .step-circle {
+        width: 35px !important;
+        height: 35px !important;
+        font-size: 1rem !important;
+    }
+    
+    .step-circle + p {
+        font-size: 0.7rem !important;
+    }
+    
+    footer p {
+        font-size: 0.65rem !important;
+    }
+    
+    footer div div {
+        font-size: 0.7rem !important;
+        padding: 3px 10px !important;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .hero-title {
+        font-size: 2rem !important;
+    }
+    
+    .info-card h5 {
+        font-size: 1rem !important;
+    }
+}
+
+/* -------------------- النافبار -------------------- */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.5rem 1rem;
+}
+.navbar-custom.container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-brand {
+    order: 1;
+    margin-right: 0;
+    margin-left:0;
+    gap: 0;
+}
+.navbar-collapse{
+    order: 2;
+    flex-grow: 0;
+}
+.navbar-nav {
+    margin-right: auto;
+    margin-left: 0;
+}
+.lang-switch{
+    order: 3;
+    margin-left: 15px;
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 0 4px;
+    padding: 6px 14px !important;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+}
+.navbar-custom .nav-link:hover i {
+    transform: scale(1.05);
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link.active i {
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-3px);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+    box-shadow: 0 0 10px rgba(0,65,75,0.2);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.lang-switch {
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.lang-switch i {
+    color: #ffaa33 !important;
+}
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-toggler {
+    background-color: #eef2f7;
+    border: 1px solid #b0c4de;
+}
+.navbar-toggler-icon {
+    filter: invert(0.3);
+}
+
+/* -------------------- باقي التنسيقات -------------------- */
+.apply-header { text-align:center; margin-bottom:30px; }
+.apply-header .badge-glow { background:rgba(255,255,255,0.2); backdrop-filter:blur(8px); border-radius:60px; padding:6px 18px; display:inline-flex; align-items:center; gap:10px; border:1px solid rgba(255,255,255,0.3); font-weight:800; color:#fff; font-size:0.9rem; }
+.apply-header .badge-glow i { color:#ffaa33 !important; }
+.glass-form { background:rgba(255,255,255,0.88); backdrop-filter:blur(14px); border-radius:40px; padding:1.5rem 1.5rem 2rem; border:1px solid rgba(255,255,255,0.4); box-shadow:0 20px 35px rgba(0,0,0,0.2); transition:0.3s; }
+.glass-form:hover { border-color:#ffaa33; box-shadow:0 25px 45px rgba(255,170,51,0.15); }
+.form-floating > label { color:#1f5a7e; font-weight:600; font-size:0.9rem; }
+.form-control, .form-select { background:rgba(255,255,255,0.95) !important; border:1px solid rgba(0,100,150,0.4); color:#0a2a3b !important; border-radius:28px; padding:10px 18px; font-weight:500; font-size:0.9rem; }
+.form-control:focus, .form-select:focus { border-color:#ffaa33; box-shadow:0 0 12px rgba(255,170,51,0.5); background:#fff !important; }
+.btn-submit { background:linear-gradient(95deg, #0a6e9e, #0099cc); border:none; border-radius:60px; padding:10px 24px; font-weight:800; font-size:1rem; transition:0.3s; width:100%; color:#fff; }
+.btn-submit i { color:#ffaa33 !important; margin:0 5px; }
+.btn-submit:hover { transform:scale(1.02); background:linear-gradient(95deg, #0c82b3, #00add4); box-shadow:0 8px 22px rgba(255,170,51,0.4); }
+.info-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-radius: 28px; padding: 1rem; border-right: 4px solid #ffaa33; transition: 0.3s; margin-bottom: 1rem; box-shadow: 0 6px 14px rgba(0,0,0,0.1); height: 100%; display: flex; align-items: flex-start; gap: 10px; }
+.info-card:hover { transform: translateX(-4px); background: #fff; border-right-color: #ffaa33; }
+.info-card i { font-size: 1.8rem; color: #ffaa33 !important; flex-shrink: 0; margin-top: 0.1rem; }
+.info-card .info-content { flex: 1; }
+.info-card h5, .info-card p, .info-card .mb-0, .info-card strong, .info-card em { color: #1f4a6e !important; font-size: 0.9rem; }
+.info-card .faq-highlight { color: #ffaa33 !important; }
+.animated-icon { animation:pulseGlow 2s infinite; }
+@keyframes pulseGlow { 0% { text-shadow:0 0 0 rgba(255,170,51,0); } 50% { text-shadow:0 0 10px rgba(255,170,51,0.6); } 100% { text-shadow:0 0 0 rgba(255,170,51,0); } }
+.faq-highlight { font-weight:800; font-style:italic; color:#ffaa33; }
+.step-circle { width:45px; height:45px; background:linear-gradient(145deg, #eef6ff, #fff); border:2px solid #ffaa33; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.4rem; color:#ffaa33; transition:0.2s; margin:0 auto 10px auto; }
+.step-circle:hover { transform:scale(1.1); background:#fff0e0; border-color:#e68a00; }
+.step-circle + p, .step-circle + p strong, .step-circle + p span { color: #1f4a6e !important; font-size:0.85rem; }
+.hero-title { font-weight:900; background:linear-gradient(125deg,#fff,#cceeff,#88ccff); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 2px 5px rgba(0,0,0,0.1); font-size:2rem; }
+.hero-sub { font-size:0.95rem; background:rgba(255,255,255,0.2); border-radius:60px; padding:6px 20px; display:inline-block; color:#f0f9ff; }
+.text-white { color:#1f4a6e !important; }
+.text-white-50 { color:#e0f0ff !important; }
+footer { background:rgba(255,255,255,0.9); backdrop-filter:blur(12px); margin-top:50px; padding:20px 0 20px; border-top:1px solid rgba(0,100,150,0.2); text-align:center; color:#1f4a6e; }
+footer i { color:#ffaa33 !important; }
+footer p, footer strong { color:#1f4a6e !important; font-size:0.85rem; }
+.form-floating label i, .form-check-label i, .btn i, .glass-form h3 i { color:#ffaa33 !important; }
+.glass-form h3, .glass-form h4, .glass-form p { color:#1f4a6e !important; }
+
+@media (max-width: 992px) {
+    .navbar-custom .nav-link {
+        white-space: normal;
+        padding: 6px 12px !important;
+        font-size: 0.75rem;
+    }
+    .navbar-nav {
+        margin-right: 0;
+    }
+    .glass-form {
+        padding: 1.2rem;
+    }
+    .hero-title {
+        font-size: 1.6rem !important;
+    }
+    .btn-submit {
+        font-size: 0.9rem;
+        padding: 10px 16px;
+    }
+    .info-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border-right: none;
+        border-top: 4px solid #ffaa33;
+    }
+    .info-card i {
+        margin-bottom: 8px;
+    }
+    .step-circle {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        padding-top: 75px;
+    }
+    .navbar-custom .nav-link {
+        padding: 5px 8px !important;
+        font-size: 0.68rem;
+        gap: 4px;
+    }
+    .lang-switch {
+        padding: 3px 8px;
+        font-size: 0.7rem;
+    }
+    .glass-form {
+        border-radius: 28px;
+        padding: 1rem;
+    }
+    .hero-title {
+        font-size: 1.3rem !important;
+    }
+    .hero-sub {
+        font-size: 0.65rem;
+        padding: 4px 12px;
+    }
+    .info-card {
+        padding: 0.8rem;
+    }
+    .info-card i {
+        font-size: 1.5rem;
+    }
+    .step-circle {
+        width: 35px;
+        height: 35px;
+        font-size: 1rem;
+    }
+    .step-circle + p {
+        font-size: 0.65rem;
+    }
+    .btn-submit {
+        font-size: 0.8rem;
+        padding: 8px 12px;
+    }
+    .form-floating label {
+        font-size: 0.7rem;
+    }
+    .form-control, .form-select {
+        font-size: 0.75rem;
+        padding: 8px 12px;
+    }
+}
+</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container"> 
+<a class="navbar-brand d-flex align-items-center" href="index.html" style="gap: 0;">
+<img src="image.png" alt="شعار المعهد" class="logo-img">
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" href="index.html" id="navHome"><i class="fas fa-home"></i> الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link active" href="apply.html" id="navApply"><i class="fas fa-edit"></i> التقديم</a></li>
+<li class="nav-item"><a class="nav-link" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> المزايا</a></li>
+<li class="nav-item"><a class="nav-link" href="department.html" id="navDept"><i class="fas fa-layer-group"></i> الأقسام</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> من نحن</a></li>
+<li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> الاسئلة الشائعة</a></li>
+</ul>
+</div>
+<div class="lang-switch" id="langToggle"><i class="fas fa-globe"></i> English</div>
+</div></nav>
+
+<div class="container my-4">
+    <div class="apply-header" data-aos="fade-down">
+        <div class="badge-glow"><i class="fas fa-pen-fancy animated-icon"></i> <span id="badgeText">استكمل بياناتك بكل سهولة</span> <i class="fas fa-arrow-down"></i></div>
+        <h1 class="hero-title mt-3" style="font-size:2.2rem;"><span id="formTitle1">نموذج</span> <span id="formTitle2" style="color:#88ccff;">التقديم الإلكتروني</span></h1>
+        <p class="hero-sub" id="formSub">سجل الآن وحجز مقعدك في تخصصات المستقبل</p>
+    </div>
+
+    <div class="row justify-content-center" data-aos="fade-up">
+        <div class="col-lg-9">
+            <div class="glass-form">
+                <h3 class="mb-3" id="applicantTitle"><i class="fas fa-user-graduate"></i> بيانات المتقدم</h3>
+                <form id="applicationForm" action="https://formsubmit.co/technologycin94@gmail.com" method="POST">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_subject" value="طلب تسجيل جديد - المعهد التكنولوجي بالأقصر">
+                    <input type="hidden" name="_next" value="" id="nextUrl">
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="text" class="form-control" id="fullName" name="fullName" placeholder="الاسم الثلاثي" required>
+                                <label for="fullName" id="labelName"><i class="fas fa-user"></i> الاسم بالكامل</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="رقم الهاتف" required>
+                                <label for="phone" id="labelPhone"><i class="fas fa-phone-alt"></i> رقم الجوال</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <input type="email" class="form-control" id="email" name="email" placeholder="example@domain.com" required>
+                                <label for="email" id="labelEmail"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="qualification" name="qualification" required>
+                                    <option value="" selected disabled id="qualOptDefault">اختر المؤهل</option>
+                                    <option id="qualOpt1">ثانوية عامة - 50% فأكثر</option>
+                                    <option id="qualOpt2">دبلوم فني صناعي</option>
+                                    <option id="qualOpt3">دبلوم تجاري / زراعي</option>
+                                    <option id="qualOpt4">ثانوي أزهري</option>
+                                </select>
+                                <label id="labelQual"><i class="fas fa-diploma"></i> المؤهل الدراسي</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-floating">
+                                <select class="form-select" id="department" name="department" required>
+                                    <option value="" selected disabled id="deptOptDefault">اختر التخصص</option>
+                                    <option id="deptOpt1">تكنولوجيا حاسبات ونظم المعلومات الإدارية</option>
+                                    <option id="deptOpt2">تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية</option>
+                                    <option id="deptOpt3">تكنولوجيا إدارة الفندقة والضيافة الجوية</option>
+                                </select>
+                                <label id="labelDept"><i class="fas fa-microchip"></i> التخصص المرغوب</label>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-floating">
+                                <select class="form-select" id="paymentPlan" name="paymentPlan">
+                                    <option id="payOpt1">نظام التقسيط بدون فوائد</option>
+                                    <option id="payOpt2">الدفع كاش كامل</option>
+                                    <option id="payOpt3">الدراسة أونلاين</option>
+                                </select>
+                                <label id="labelPay"><i class="fas fa-hand-holding-usd"></i> طريقة السداد</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                                <label class="form-check-label" for="agreeTerms" id="agreeLabel">أوافق على <strong class="faq-highlight">سياسات المعهد</strong> وشروط التسجيل، وأتعهد بدقة البيانات.</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-submit" id="submitBtn"><i class="fas fa-paper-plane"></i> إرسال طلب الالتحاق <i class="fas fa-arrow-left"></i></button>
+                        </div>
+                    </div>
+                </form>
+                <div id="formFeedback" class="mt-3 text-center"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4 g-3" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <i class="fas fa-clock animated-icon"></i>
+                <div class="info-content">
+                    <h5 class="fw-bold" id="card1Title">موعد التقديم</h5>
+                    <p class="mb-0" id="card1Text">التسجيل مفتوح حتى <strong class="faq-highlight">15 نوفمبر 2026</strong><br><em>الأماكن محدودة</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <i class="fas fa-hand-holding-usd animated-icon"></i>
+                <div class="info-content">
+                    <h5 class="fw-bold" id="card2Title">تقسيط ميسر</h5>
+                    <p class="mb-0" id="card2Text"><strong>بدون فوائد – تقسيط مرن</strong><br>➕ الدفع متاح بـ: <strong class="faq-highlight">كاش</strong> | <strong class="faq-highlight">فودافون كاش</strong> | <strong class="faq-highlight">إنستا باي</strong><br><em>مرونة تامة تناسبك</em></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <i class="fas fa-laptop-code"></i>
+                <div class="info-content">
+                    <h5 class="fw-bold" id="card3Title">دراسة أونلاين</h5>
+                    <p class="mb-0" id="card3Text">محاضرات مباشرة على <strong class="faq-highlight">Zoom & Google Meet</strong><br>تفاعلية بالكامل مع دعم تقني.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3 d-flex">
+            <div class="info-card w-100">
+                <i class="fas fa-certificate"></i>
+                <div class="info-content">
+                    <h5 class="fw-bold" id="card4Title">شهادة معتمدة</h5>
+                    <p class="mb-0" id="card4Text">بإشراف جامعة حكومية، <strong class="faq-highlight">تغيير المهنة</strong> إلى "IT" لمزاولة المهنة.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3" data-aos="fade-up" data-aos-delay="250">
+        <div class="col-12">
+            <div class="glass-form text-center p-2" style="border-radius:35px;">
+                <i class="fas fa-phone-alt fa-1.5x animated-icon" style="color:#ffaa33;"></i>
+                <p class="mt-1 mb-0" id="contactText">لديك استفسار؟ تواصل معنا عبر <strong class="faq-highlight">واتساب 01017800290</strong> أو <i class="fas fa-phone"></i> 01550464202</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4" data-aos="fade-up">
+        <div class="col-12">
+            <div class="glass-form p-3 text-center">
+                <h4 class="mb-2" id="stepsTitle"><i class="fas fa-list-ol animated-icon"></i> خطوات التقديم المبسطة</h4>
+                <div class="row mt-3">
+                    <div class="col-md-3"><div class="step-circle">1</div><p id="step1Text"><strong>املأ البيانات</strong> بدقة</p></div>
+                    <div class="col-md-3"><div class="step-circle">2</div><p id="step2Text"><strong>أرسل الطلب</strong> وسيتم التواصل خلال 24 ساعة</p></div>
+                    <div class="col-md-3"><div class="step-circle">3</div><p id="step3Text"><strong>مقابلة ترحيبية</strong> أونلاين أو بالمقر</p></div>
+                    <div class="col-md-3"><div class="step-circle">4</div><p id="step4Text"><strong>بدء الدراسة</strong> مع دعم تقني متكامل</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="text-center">
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> <strong>الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p><i class="fas fa-phone"></i> <strong>01550464202</strong> <i class="fab fa-whatsapp"></i> <strong>01017800290</strong> <a href="https://www.facebook.com/Luxor.Institute"><i class="fab fa-facebook"></i></a></p>
+        
+        <div style="margin-top: 15px; display: flex; justify-content: center;">
+            <div style="font-size: 0.9rem; font-family: 'Georgia', 'Times New Roman', serif; display: inline-block; background: #1a1a2e; padding: 4px 15px; border-radius: 40px; box-shadow: 0 0 12px rgba(0,0,0,0.6); border: 1px solid #333a5c;">
+                <span style="color: #ff3333; font-size: 1.1rem; margin: 0 3px; animation: heartbeat 1s ease infinite; display: inline-block;">🎓♥</span>
+                <span style="color: #4a90e2; font-weight: bold;">Designed by</span>
+                <span style="color: #ffaa33; margin-left: 4px;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const currentUrl = window.location.href.split('?')[0];
+    const nextUrlField = document.getElementById('nextUrl');
+    if (nextUrlField) nextUrlField.value = currentUrl + '?success=1';
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const feedbackDiv = document.getElementById('formFeedback');
+    if (urlParams.has('success')) {
+        feedbackDiv.innerHTML = '<div class="alert alert-success bg-success text-white border-0 rounded-pill"><i class="fas fa-check-circle"></i> تم إرسال طلبك بنجاح! ستصلك نسخة على بريدك الإلكتروني وسنتواصل معك قريباً.</div>';
+        window.history.replaceState({}, document.title, currentUrl);
+        setTimeout(() => feedbackDiv.innerHTML = '', 8000);
+    } else if (urlParams.has('error')) {
+        feedbackDiv.innerHTML = '<div class="alert alert-danger bg-danger text-white rounded-pill"><i class="fas fa-exclamation-triangle"></i> حدث خطأ، يرجى المحاولة مرة أخرى أو الاتصال بنا.</div>';
+        setTimeout(() => feedbackDiv.innerHTML = '', 8000);
+    }
+
+    const form = document.getElementById('applicationForm');
+    form.addEventListener('submit', function(e) {
+        if (!form.checkValidity()) {
+            e.preventDefault();
+            feedbackDiv.innerHTML = '<div class="alert alert-danger bg-danger text-white rounded-pill"><i class="fas fa-exclamation-triangle"></i> يرجى ملء جميع الحقول المطلوبة بشكل صحيح.</div>';
+            form.reportValidity();
+            setTimeout(() => feedbackDiv.innerHTML = '', 5000);
+        }
+    });
+
+    const translations = {
+        ar: {
+            navHome: "الرئيسية", navApply: "التقديم", navAdv: "المزايا", navDept: "الأقسام", navAbout: "من نحن", navContact: "تواصل معنا", navFAQ: "الاسئلة الشائعة",
+            badgeText: "استكمل بياناتك بكل سهولة",
+            formTitle1: "نموذج", formTitle2: "التقديم الإلكتروني",
+            formSub: "سجل الآن وحجز مقعدك في تخصصات المستقبل",
+            applicantTitle: "بيانات المتقدم",
+            labelName: "الاسم بالكامل", labelPhone: "رقم الجوال", labelEmail: "البريد الإلكتروني",
+            qualOptDefault: "اختر المؤهل", qualOpt1: "ثانوية عامة - 50% فأكثر", qualOpt2: "دبلوم فني صناعي", qualOpt3: "دبلوم تجاري / زراعي", qualOpt4: "ثانوي أزهري",
+            labelQual: "المؤهل الدراسي",
+            deptOptDefault: "اختر التخصص", deptOpt1: "تكنولوجيا حاسبات ونظم المعلومات الإدارية", deptOpt2: "تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية", deptOpt3: "تكنولوجيا إدارة الفندقة والضيافة الجوية",
+            labelDept: "التخصص المرغوب",
+            payOpt1: "نظام التقسيط بدون فوائد", payOpt2: "الدفع كاش كامل", payOpt3: "الدراسة أونلاين",
+            labelPay: "طريقة السداد",
+            agreeLabel: "أوافق على سياسات المعهد وشروط التسجيل، وأتعهد بدقة البيانات.",
+            submitBtn: "إرسال طلب الالتحاق",
+            card1Title: "موعد التقديم", card1Text: "التسجيل مفتوح حتى 15 نوفمبر 2026 – الأماكن محدودة",
+            card2Title: "تقسيط ميسر", card2Text: "<strong>بدون فوائد – تقسيط مرن</strong><br>➕ الدفع متاح بـ: <strong class='faq-highlight'>كاش</strong> | <strong class='faq-highlight'>فودافون كاش</strong> | <strong class='faq-highlight'>إنستا باي</strong><br><em>مرونة تامة تناسبك</em>",
+            card3Title: "دراسة أونلاين", card3Text: "محاضرات مباشرة على Zoom & Google Meet – تفاعلية بالكامل مع دعم تقني.",
+            card4Title: "شهادة معتمدة", card4Text: "بإشراف جامعة حكومية، تغيير المهنة إلى 'IT' لمزاولة المهنة.",
+            contactText: "لديك استفسار؟ تواصل معنا عبر واتساب 01017800290 أو 01550464202",
+            stepsTitle: "خطوات التقديم المبسطة",
+            step1Text: "املأ البيانات بدقة", step2Text: "أرسل الطلب وسيتم التواصل خلال 24 ساعة", step3Text: "مقابلة ترحيبية أونلاين أو بالمقر", step4Text: "بدء الدراسة مع دعم تقني متكامل"
+        },
+        en: {
+            navHome: "Home", navApply: "Apply", navAdv: "Advantages", navDept: "Departments", navAbout: "About", navContact: "Contact", navFAQ: "FAQ",
+            badgeText: "Fill out your data easily",
+            formTitle1: "Electronic", formTitle2: "Application Form",
+            formSub: "Register now and reserve your seat in future specializations",
+            applicantTitle: "Applicant Data",
+            labelName: "Full Name", labelPhone: "Mobile Number", labelEmail: "Email Address",
+            qualOptDefault: "Select Qualification", qualOpt1: "High School - 50% or more", qualOpt2: "Industrial Technical Diploma", qualOpt3: "Commercial/Agricultural Diploma", qualOpt4: "Azhar High School",
+            labelQual: "Educational Qualification",
+            deptOptDefault: "Select Specialization", deptOpt1: "Computer & Information Systems Technology", deptOpt2: "Surveying, Mapping & GIS Technology", deptOpt3: "Hospitality & Aviation Management Technology",
+            labelDept: "Desired Specialization",
+            payOpt1: "Interest-Free Installments", payOpt2: "Full Cash Payment", payOpt3: "Online Study",
+            labelPay: "Payment Method",
+            agreeLabel: "I agree to the institute's policies and terms of registration, and I pledge the accuracy of the data.",
+            submitBtn: "Submit Application",
+            card1Title: "Application Deadline", card1Text: "Registration open until November 15, 2026 – Limited seats",
+            card2Title: "Flexible Installments", card2Text: "<strong>Interest-free – Flexible payment</strong><br>➕ Payment methods: <strong class='faq-highlight'>Cash</strong> | <strong class='faq-highlight'>Vodafone Cash</strong> | <strong class='faq-highlight'>InstaPay</strong><br><em>Full flexibility for you</em>",
+            card3Title: "Online Study", card3Text: "Live lectures on Zoom & Google Meet – Fully interactive with technical support.",
+            card4Title: "Accredited Certificate", card4Text: "Under supervision of a government university, change profession to 'IT'.",
+            contactText: "Have a question? Contact us via WhatsApp 01017800290 or 01550464202",
+            stepsTitle: "Simple Application Steps",
+            step1Text: "Fill in data accurately", step2Text: "Send request – we will contact you within 24 hours", step3Text: "Welcome interview online or on-site", step4Text: "Start studying with full technical support"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updateLanguage() {
+        const t = translations[currentLang];
+        document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> ${t.navHome}`;
+        document.getElementById('navApply').innerHTML = `<i class="fas fa-edit"></i> ${t.navApply}`;
+        document.getElementById('navAdv').innerHTML = `<i class="fas fa-gem"></i> ${t.navAdv}`;
+        document.getElementById('navDept').innerHTML = `<i class="fas fa-layer-group"></i> ${t.navDept}`;
+        document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> ${t.navAbout}`;
+        document.getElementById('navContact').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.navContact}`;
+        document.getElementById('navFAQ').innerHTML = `<i class="fas fa-question-circle"></i> ${t.navFAQ}`;
+        document.getElementById('badgeText').innerText = t.badgeText;
+        document.getElementById('formTitle1').innerText = t.formTitle1;
+        document.getElementById('formTitle2').innerText = t.formTitle2;
+        document.getElementById('formSub').innerText = t.formSub;
+        document.getElementById('applicantTitle').innerHTML = `<i class="fas fa-user-graduate"></i> ${t.applicantTitle}`;
+        document.getElementById('labelName').innerHTML = `<i class="fas fa-user"></i> ${t.labelName}`;
+        document.getElementById('labelPhone').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.labelPhone}`;
+        document.getElementById('labelEmail').innerHTML = `<i class="fas fa-envelope"></i> ${t.labelEmail}`;
+        document.getElementById('qualOptDefault').innerText = t.qualOptDefault;
+        document.getElementById('qualOpt1').innerText = t.qualOpt1;
+        document.getElementById('qualOpt2').innerText = t.qualOpt2;
+        document.getElementById('qualOpt3').innerText = t.qualOpt3;
+        document.getElementById('qualOpt4').innerText = t.qualOpt4;
+        document.getElementById('labelQual').innerHTML = `<i class="fas fa-diploma"></i> ${t.labelQual}`;
+        document.getElementById('deptOptDefault').innerText = t.deptOptDefault;
+        document.getElementById('deptOpt1').innerText = t.deptOpt1;
+        document.getElementById('deptOpt2').innerText = t.deptOpt2;
+        document.getElementById('deptOpt3').innerText = t.deptOpt3;
+        document.getElementById('labelDept').innerHTML = `<i class="fas fa-microchip"></i> ${t.labelDept}`;
+        document.getElementById('payOpt1').innerText = t.payOpt1;
+        document.getElementById('payOpt2').innerText = t.payOpt2;
+        document.getElementById('payOpt3').innerText = t.payOpt3;
+        document.getElementById('labelPay').innerHTML = `<i class="fas fa-hand-holding-usd"></i> ${t.labelPay}`;
+        document.getElementById('agreeLabel').innerHTML = t.agreeLabel;
+        document.getElementById('submitBtn').innerHTML = `<i class="fas fa-paper-plane"></i> ${t.submitBtn} <i class="fas fa-arrow-left"></i>`;
+        document.getElementById('card1Title').innerText = t.card1Title;
+        document.getElementById('card1Text').innerHTML = t.card1Text;
+        document.getElementById('card2Title').innerText = t.card2Title;
+        document.getElementById('card2Text').innerHTML = t.card2Text;
+        document.getElementById('card3Title').innerText = t.card3Title;
+        document.getElementById('card3Text').innerHTML = t.card3Text;
+        document.getElementById('card4Title').innerText = t.card4Title;
+        document.getElementById('card4Text').innerHTML = t.card4Text;
+        document.getElementById('contactText').innerHTML = t.contactText;
+        document.getElementById('stepsTitle').innerHTML = `<i class="fas fa-list-ol animated-icon"></i> ${t.stepsTitle}`;
+        document.getElementById('step1Text').innerHTML = t.step1Text;
+        document.getElementById('step2Text').innerHTML = t.step2Text;
+        document.getElementById('step3Text').innerHTML = t.step3Text;
+        document.getElementById('step4Text').innerHTML = t.step4Text;
+        document.getElementById('langToggle').innerHTML = `<i class="fas fa-globe"></i> ${currentLang === 'ar' ? 'English' : 'العربية'}`;
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', currentLang);
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    });
+
+    updateLanguage();
+</script>
+</body>
+</html>

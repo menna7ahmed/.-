@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تكنولوجيا الحاسبات والذكاء الاصطناعي | المعهد التكنولوجي</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    padding-top: 90px;
+    background: #0a0f1e;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+
+/* -------------------- النافبار (جميع العناصر في خط مستقيم) -------------------- */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.5rem 1rem;
+}
+.navbar-custom .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+.navbar-brand {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    order: 1;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.navbar-collapse {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    order: 2;
+}
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin: 0;
+}
+.lang-switch {
+    flex-shrink: 0;
+    margin: 0;
+    order: 3;
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.lang-switch i {
+    color: #ffaa33 !important;
+}
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 0;
+    padding: 8px 18px !important;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 0.9rem;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-3px);
+}
+.navbar-toggler {
+    display: none;
+}
+
+.dropdown-toggle {
+    transition: all 0.3s ease;
+}
+.dropdown-toggle .fa-chevron-down {
+    font-size: 0.7rem;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    color: #ffaa33;
+    background: rgba(0,0,0,0.05);
+    border-radius: 50%;
+    padding: 3px;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.dropdown-toggle:hover .fa-chevron-down {
+    transform: translateY(2px);
+    background: rgba(255,170,51,0.15);
+}
+.dropdown-toggle[aria-expanded="true"] .fa-chevron-down {
+    transform: rotate(180deg) translateY(2px);
+}
+
+.dropdown-menu {
+    background: rgba(255, 255, 245, 0.97) !important;
+    backdrop-filter: blur(12px);
+    border-radius: 24px !important;
+    border: 1px solid rgba(0, 160, 255, 0.5) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 0 20px rgba(0, 160, 255, 0.6) !important;
+    padding: 10px 0 !important;
+    min-width: 280px !important;
+    margin-top: 10px !important;
+    animation: fadeInDown 0.3s ease-out !important;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.dropdown-item {
+    padding: 12px 20px !important;
+    transition: all 0.25s ease !important;
+    border-radius: 16px !important;
+    margin: 3px 8px !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+.dropdown-item i {
+    color: #ffaa33 !important;
+    font-size: 1.15rem;
+    width: 32px;
+    text-align: center;
+}
+.dropdown-item span {
+    color: #1e4663 !important;
+    font-weight: 800 !important;
+    font-size: 0.95rem;
+}
+.dropdown-item:hover {
+    background: linear-gradient(95deg, #ffaa33, #ffcc66) !important;
+    transform: translateX(-6px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(255, 170, 51, 0.4);
+}
+.dropdown-item:hover span, .dropdown-item:hover i {
+    color: #0a2f3f !important;
+}
+.dropdown-item:hover i {
+    transform: scale(1.1);
+}
+
+@media (max-width: 1100px) {
+    .navbar-custom .nav-link { padding: 8px 12px !important; font-size: 0.8rem; gap: 6px; }
+    .navbar-nav { gap: 3px; }
+}
+@media (max-width: 400px) {
+    .navbar-toggler { display: block; }
+    .navbar-custom .container { flex-wrap: wrap; }
+    .navbar-collapse { flex-basis: 100%; order: 3; margin-top: 10px; }
+    .navbar-nav { flex-wrap: wrap; justify-content: center; }
+    .lang-switch { order: 2; margin-right: auto; }
+    .navbar-brand { order: 1; }
+    .dropdown-menu { position: static !important; width: 100%; margin-top: 5px; animation: none; }
+}
+@media (max-width: 768px) { 
+    body { padding-top: 80px; } 
+}
+
+.hero-image-section {
+    position: relative;
+    margin: 1rem auto 2rem auto;
+    max-width: 1200px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+}
+.hero-bg-img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s;
+}
+.hero-image-section:hover .hero-bg-img {
+    transform: scale(1.02);
+}
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,20,40,0.75), rgba(0,80,120,0.65));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+}
+.image-overlay h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(125deg,#fff,#ffe6c2);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.5rem;
+}
+.image-overlay p {
+    font-size: 1.2rem;
+    color: #f0fcff;
+    font-weight: 600;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    padding: 6px 24px;
+    border-radius: 60px;
+    display: inline-block;
+}
+.image-overlay p i {
+    color: #ffaa33 !important;
+}
+@media (max-width: 768px) {
+    .hero-bg-img { height: 260px; }
+    .image-overlay h1 { font-size: 1.5rem; }
+    .image-overlay p { font-size: 0.9rem; }
+}
+
+.glass-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(14px);
+    border-radius: 48px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(0,160,224,0.3);
+    transition: 0.3s;
+}
+.glass-card:hover {
+    background: rgba(255,255,255,0.96);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg,#0a5f8a,#0088cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    border-right: 5px solid #ffaa33;
+    padding-right: 15px;
+    margin-bottom: 1.2rem;
+}
+.section-title i {
+    color: #ffaa33 !important;
+}
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+    gap: 1rem;
+}
+.job-item {
+    background: rgba(0,100,150,0.08);
+    padding: 12px 18px;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #1f5a7e;
+    font-weight: 600;
+}
+.job-item i {
+    color: #ffaa33 !important;
+    font-size: 1.2rem;
+}
+.btn-custom-primary {
+    background: linear-gradient(105deg,#0b5f8c,#0088cc);
+    border: none;
+    color: white;
+    border-radius: 60px;
+    padding: 10px 32px;
+    font-weight: 800;
+    transition: 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.btn-custom-primary:hover {
+    transform: scale(1.05);
+    background: linear-gradient(105deg,#0e7aac,#00a0e0);
+    box-shadow: 0 8px 20px rgba(0,160,255,0.4);
+    color: white;
+}
+.btn-custom-primary i {
+    color: #ffaa33 !important;
+}
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.training-card {
+    background: rgba(255,255,245,0.95);
+    backdrop-filter: blur(4px);
+    border-radius: 28px;
+    overflow: hidden;
+    border: 1px solid rgba(0,160,224,0.5);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+.training-card:hover {
+    transform: translateY(-8px);
+    border-color: #ffaa33;
+    background: white;
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+.training-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+ul li {
+    margin-bottom: 10px;
+    list-style: none;
+}
+ul li i {
+    color: #ffaa33 !important;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+footer {
+    background: rgba(255,255,245,0.95);
+    backdrop-filter: blur(8px);
+    margin-top: 40px;
+    padding: 25px 0 20px;
+    border-top: 1px solid rgba(0,160,224,0.4);
+    text-align: center;
+    color: #04537a;
+    font-size: 0.85rem;
+}
+footer i {
+    color: #ffaa33 !important;
+}
+footer a {
+    color: #09577e;
+    text-decoration: none;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+footer a:hover {
+    color: #ffaa33;
+    text-decoration: underline;
+}
+.footer-facebook-icon {
+    font-size: 1.8rem !important;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+.footer-facebook-icon:hover {
+    transform: scale(1.15);
+    color: #ffaa33 !important;
+}
+
+@media (max-width: 768px) {
+    .training-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .training-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container"> 
+<a class="navbar-brand" href="index.html">
+<img src="image.png" alt="شعار المعهد" class="logo-img">
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" href="index.html" id="navHome"><i class="fas fa-home"></i> الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link" href="apply.html" id="navApply"><i class="fas fa-edit"></i> التقديم</a></li>
+<li class="nav-item"><a class="nav-link" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> المزايا</a></li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle active" href="#" id="deptsDropdownLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px;">
+        <i class="fas fa-layer-group"></i> <span id="navDeptText">الأقسام</span>
+        <i class="fas fa-chevron-down"></i>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="deptsDropdownLink">
+        <li><a class="dropdown-item" href="tecnology.html"><i class="fas fa-laptop-code"></i> <span id="deptName1">تكنولوجيا الحاسبات ونظم المعلومات والذكاء الاصطناعي</span></a></li>
+        <li><a class="dropdown-item" href="space.html"><i class="fas fa-draw-polygon"></i> <span id="deptName2">تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية</span></a></li>
+        <li><a class="dropdown-item" href="tourism.html"><i class="fas fa-hotel"></i> <span id="deptName3">تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية</span></a></li>
+        <li><a class="dropdown-item" href="design.html"><i class="fas fa-palette"></i> <span id="deptName4">تكنولوجيا الديكور والتصميم الداخلي</span></a></li>
+        <li><a class="dropdown-item" href="busniss.html"><i class="fas fa-chart-line"></i> <span id="deptName5">تكنولوجيا إدارة الأعمال والتسويق الرقمي</span></a></li>
+    </ul>
+</li>
+
+<li class="nav-item"><a class="nav-link" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> من نحن</a></li>
+<li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> الاسئلة الشائعة</a></li>
+</ul>
+</div>
+<div class="lang-switch" id="langToggle"><i class="fas fa-globe"></i> English</div>
+</div>
+</nav>
+
+<div class="container" data-aos="fade-up">
+    <div class="hero-image-section">
+        <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Computer Science AI" class="hero-bg-img">
+        <div class="image-overlay">
+            <h1 id="heroDeptTitle">تكنولوجيا الحاسبات<br> <span style="font-size:0.8em;">والذكاء الاصطناعي</span></h1>
+            <p id="heroDeptSub"><i class="fas fa-microchip"></i> AI | Web Development | Cybersecurity</p>
+        </div>
+    </div>
+</div>
+
+<div class="container my-4">
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title" id="overviewTitle"><i class="fas fa-microchip"></i> نظرة عامة</h2>
+        <p style="color:#2a6285;" id="overviewText">يجمع هذا التخصص بين البرمجة، تحليل البيانات، وأمن المعلومات. يهدف البرنامج إلى تخريج كوادر قادرة على تصميم وتطوير تطبيقات الويب والهواتف الذكية، وإدارة قواعد البيانات، وتأمين الشبكات، وتحليل البيانات الضخمة باستخدام تقنيات الذكاء الاصطناعي. الطلاب يتدربون على أحدث لغات البرمجة والأطر الحديثة.</p>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title" id="jobsTitle"><i class="fas fa-briefcase"></i> أبرز الوظائف المتاحة</h2>
+        <div class="job-grid">
+            <div class="job-item"><i class="fas fa-code"></i> <span id="job1">مطور تطبيقات ويب وهواتف ذكية</span></div>
+            <div class="job-item"><i class="fas fa-database"></i> <span id="job2">محلل نظم معلومات / مدير قواعد بيانات</span></div>
+            <div class="job-item"><i class="fas fa-shield-alt"></i> <span id="job3">أخصائي أمن سيبراني</span></div>
+            <div class="job-item"><i class="fas fa-chart-line"></i> <span id="job4">محلل بيانات / خبير ذكاء اصطناعي</span></div>
+            <div class="job-item"><i class="fas fa-network-wired"></i> <span id="job5">مدير تقني في قطاع الضيافة والهندسة</span></div>
+            <div class="job-item"><i class="fas fa-cloud"></i> <span id="job6">مهندس حوسبة سحابية</span></div>
+        </div>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title" id="skillsTitle"><i class="fas fa-cogs"></i> المهارات المكتسبة</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill1">لغات البرمجة (Python, Java, JavaScript)</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill2">تطوير تطبيقات الويب (React, Node.js)</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill3">قواعد البيانات (SQL, MongoDB)</span></li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill4">أساسيات الذكاء الاصطناعي وتعلم الآلة</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill5">أمن المعلومات والشبكات</span></li>
+                    <li><i class="fas fa-check-circle"></i> <span id="skill6">إدارة المشاريع التقنية (Agile, Scrum)</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title" id="trainingTitle"><i class="fas fa-chalkboard-user"></i> من واقع التدريب</h2>
+        <div class="training-grid" id="trainingGrid"></div>
+    </div>
+
+    <div class="glass-card" data-aos="fade-up">
+        <h2 class="section-title" id="whyTitle"><i class="fas fa-trophy"></i> لماذا تختار هذا القسم؟</h2>
+        <p style="color:#2a6285;" id="whyText">يتميز القسم بمعامل حاسوب حديثة، وتدريب عملي مكثف على مشاريع حقيقية، وشراكات مع شركات التكنولوجيا الكبرى. الخريج مطلوب بشدة في سوق العمل المحلي والإقليمي، مع إمكانية العمل في مجالات البرمجة، الذكاء الاصطناعي، والأمن السيبراني.</p>
+        <div class="mt-3 mb-3">
+            <i class="fas fa-arrow-down fa-2x" style="color:#ffaa33; animation: bounce 1.5s infinite;"></i>
+        </div>
+          <a href="apply.html" class="btn-custom-primary mt-2" id="applyNowBtn"><i class="fas fa-paper-plane"></i> قدّم الآن <i class="fas fa-arrow-left"></i></a>
+    </div>
+</div>
+
+<footer class="footer-dark text-center">
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> <strong id="footerAddress">الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p><i class="fas fa-phone"></i> <strong id="footerPhone">01550464202</strong> <i class="fab fa-whatsapp"></i> <strong id="footerWhatsapp">01017800290</strong> <a href="https://www.facebook.com/Luxor.Institute" target="_blank"><i class="fab fa-facebook footer-facebook-icon"></i></a></p>
+        <div style="margin-top: 20px; display: flex; justify-content: center;">
+            <div style="font-size: 1.1rem; font-family: 'Georgia', 'Times New Roman', serif; display: inline-block; background: #1a1a2e; padding: 6px 18px; border-radius: 40px; box-shadow: 0 0 12px rgba(0,0,0,0.6); border: 1px solid #333a5c;">
+                <span style="color: #ff3333; font-size: 1.3rem; margin: 0 3px; animation: heartbeat 1s ease infinite; display: inline-block;">🎓♥</span>
+                <span style="color: #4a90e2; font-weight: bold;">Designed by </span>
+                <span style="color: #ffaa33; margin-left: 4px;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    const trainingImages = [
+        "https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=600",
+        "t1.jpeg",
+        "t2.jpeg",
+        "t4.jpeg",
+        "https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=600",
+    ];
+
+    const trainingGrid = document.getElementById('trainingGrid');
+    if (trainingGrid) {
+        trainingImages.forEach(src => {
+            let card = document.createElement('div');
+            card.className = 'training-card';
+            card.setAttribute('data-aos', 'fade-up');
+            let img = document.createElement('img');
+            img.src = src;
+            img.alt = "تدريب عملي";
+            img.loading = "lazy";
+            card.appendChild(img);
+            trainingGrid.appendChild(card);
+        });
+    }
+
+    const translations = {
+        ar: {
+            navHome: "الرئيسية", navApply: "التقديم", navAdv: "المزايا", navDept: "الأقسام", navAbout: "من نحن", navContact: "تواصل معنا", navFAQ: "الاسئلة الشائعة",
+            deptName1: "تكنولوجيا الحاسبات ونظم المعلومات والذكاء الاصطناعي",
+            deptName2: "تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية",
+            deptName3: "تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية",
+            deptName4: "تكنولوجيا الديكور والتصميم الداخلي",
+            deptName5: "تكنولوجيا إدارة الأعمال والتسويق الرقمي",
+            heroDeptTitle: "تكنولوجيا الحاسبات<br> والذكاء الاصطناعي",
+            heroDeptSub: "الذكاء الاصطناعي | تطوير الويب | الأمن السيبراني",
+            overviewTitle: "نظرة عامة",
+            overviewText: "يجمع هذا التخصص بين البرمجة، تحليل البيانات، وأمن المعلومات. يهدف البرنامج إلى تخريج كوادر قادرة على تصميم وتطوير تطبيقات الويب والهواتف الذكية، وإدارة قواعد البيانات، وتأمين الشبكات، وتحليل البيانات الضخمة باستخدام تقنيات الذكاء الاصطناعي. الطلاب يتدربون على أحدث لغات البرمجة والأطر الحديثة.",
+            jobsTitle: "أبرز الوظائف المتاحة",
+            job1: "مطور تطبيقات ويب وهواتف ذكية", job2: "محلل نظم معلومات / مدير قواعد بيانات", job3: "أخصائي أمن سيبراني",
+            job4: "محلل بيانات / خبير ذكاء اصطناعي", job5: "مدير تقني في قطاع الضيافة والهندسة", job6: "مهندس حوسبة سحابية",
+            skillsTitle: "المهارات المكتسبة",
+            skill1: "لغات البرمجة (Python, Java, JavaScript)", skill2: "تطوير تطبيقات الويب (React, Node.js)", skill3: "قواعد البيانات (SQL, MongoDB)",
+            skill4: "أساسيات الذكاء الاصطناعي وتعلم الآلة", skill5: "أمن المعلومات والشبكات", skill6: "إدارة المشاريع التقنية (Agile, Scrum)",
+            trainingTitle: "من واقع التدريب", whyTitle: "لماذا تختار هذا القسم؟",
+            whyText: "يتميز القسم بمعامل حاسوب حديثة، وتدريب عملي مكثف على مشاريع حقيقية، وشراكات مع شركات التكنولوجيا الكبرى. الخريج مطلوب بشدة في سوق العمل المحلي والإقليمي، مع إمكانية العمل في مجالات البرمجة، الذكاء الاصطناعي، والأمن السيبراني.",
+            applyBtn: "قدّم الآن",
+            footerAddress: "الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        },
+        en: {
+            navHome: "Home", navApply: "Apply", navAdv: "Advantages", navDept: "Departments", navAbout: "About Us", navContact: "Contact Us", navFAQ: "FAQ",
+            deptName1: "Computer Technology, Information Systems & AI",
+            deptName2: "Surveying, Mapping & Geographic Information Systems",
+            deptName3: "Hospitality Management, Tourism & Aviation Hospitality",
+            deptName4: "Decoration & Interior Design Technology",
+            deptName5: "Business Administration & Digital Marketing Technology",
+            heroDeptTitle: "Computer Technology<br> and Artificial Intelligence",
+            heroDeptSub: "AI | Web Development | Cybersecurity",
+            overviewTitle: "Overview",
+            overviewText: "This specialization combines programming, data analysis, and cybersecurity. The program aims to graduate cadres capable of designing and developing web and mobile applications, managing databases, securing networks, and analyzing big data using AI techniques. Students train on the latest programming languages and modern frameworks.",
+            jobsTitle: "Top Job Opportunities",
+            job1: "Web & Mobile App Developer", job2: "Information Systems Analyst / Database Administrator", job3: "Cybersecurity Specialist",
+            job4: "Data Analyst / AI Expert", job5: "IT Manager in Hospitality & Engineering", job6: "Cloud Computing Engineer",
+            skillsTitle: "Acquired Skills",
+            skill1: "Programming Languages (Python, Java, JavaScript)", skill2: "Web Development (React, Node.js)", skill3: "Databases (SQL, MongoDB)",
+            skill4: "AI & Machine Learning Fundamentals", skill5: "Information Security & Networks", skill6: "Technical Project Management (Agile, Scrum)",
+            trainingTitle: "From Real Training", whyTitle: "Why choose this department?",
+            whyText: "The department features modern computer labs, intensive practical training on real projects, and partnerships with major technology companies. Graduates are in high demand in local and regional job markets, with the ability to work in programming, artificial intelligence, and cybersecurity fields.",
+            applyBtn: "Apply Now",
+            footerAddress: "Luxor - Mansheyat Ahmed Orabi near Salah El-Din Mosque",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updateLanguage() {
+        const t = translations[currentLang];
+        
+        document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> ${t.navHome}`;
+        document.getElementById('navApply').innerHTML = `<i class="fas fa-edit"></i> ${t.navApply}`;
+        document.getElementById('navAdv').innerHTML = `<i class="fas fa-gem"></i> ${t.navAdv}`;
+        const navDeptSpan = document.getElementById('navDeptText');
+        if(navDeptSpan) navDeptSpan.innerText = t.navDept;
+        document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> ${t.navAbout}`;
+        document.getElementById('navContact').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.navContact}`;
+        if(document.getElementById('navFAQ')) document.getElementById('navFAQ').innerHTML = `<i class="fas fa-question-circle"></i> ${t.navFAQ}`;
+        
+        document.getElementById('deptName1').innerText = t.deptName1;
+        document.getElementById('deptName2').innerText = t.deptName2;
+        document.getElementById('deptName3').innerText = t.deptName3;
+        document.getElementById('deptName4').innerText = t.deptName4;
+        document.getElementById('deptName5').innerText = t.deptName5;
+        
+        document.getElementById('heroDeptTitle').innerHTML = t.heroDeptTitle;
+        document.getElementById('heroDeptSub').innerHTML = `<i class="fas fa-microchip"></i> ${t.heroDeptSub}`;
+        document.getElementById('overviewTitle').innerHTML = `<i class="fas fa-microchip"></i> ${t.overviewTitle}`;
+        document.getElementById('overviewText').innerText = t.overviewText;
+        document.getElementById('jobsTitle').innerHTML = `<i class="fas fa-briefcase"></i> ${t.jobsTitle}`;
+        for (let i = 1; i <= 6; i++) {
+            let jobElem = document.getElementById(`job${i}`);
+            if (jobElem) jobElem.innerText = t[`job${i}`];
+        }
+        document.getElementById('skillsTitle').innerHTML = `<i class="fas fa-cogs"></i> ${t.skillsTitle}`;
+        for (let i = 1; i <= 6; i++) {
+            let skillElem = document.getElementById(`skill${i}`);
+            if (skillElem) skillElem.innerText = t[`skill${i}`];
+        }
+        document.getElementById('trainingTitle').innerHTML = `<i class="fas fa-chalkboard-user"></i> ${t.trainingTitle}`;
+        document.getElementById('whyTitle').innerHTML = `<i class="fas fa-trophy"></i> ${t.whyTitle}`;
+        document.getElementById('whyText').innerText = t.whyText;
+        let applyBtn = document.getElementById('applyNowBtn');
+        if (applyBtn) applyBtn.innerHTML = `<i class="fas fa-paper-plane"></i> ${t.applyBtn} <i class="fas fa-arrow-left"></i>`;
+        
+        // footer updates
+        let footerAddr = document.getElementById('footerAddress');
+        if (footerAddr) footerAddr.innerText = t.footerAddress;
+        let footerPhone = document.getElementById('footerPhone');
+        if (footerPhone) footerPhone.innerText = t.footerPhone;
+        let footerWhats = document.getElementById('footerWhatsapp');
+        if (footerWhats) footerWhats.innerText = t.footerWhatsapp;
+        
+        const langBtn = document.getElementById('langToggle');
+        if (langBtn) langBtn.innerHTML = `<i class="fas fa-globe"></i> ${currentLang === 'ar' ? 'English' : 'العربية'}`;
+        
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', currentLang);
+        document.body.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.body.style.textAlign = currentLang === 'ar' ? 'right' : 'left';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    });
+
+    updateLanguage();
+</script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المزايا | المعهد التكنولوجي بالأقصر</title>
+<!-- Bootstrap 5 RTL -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- خط Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<!-- أيقونة المتصفح Favicon -->
+<link rel="icon" type="image/png" sizes="32x32" href="image.png">
+<link rel="apple-touch-icon" href="image.png">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    padding-top: 90px;
+    background: #0a0f1e;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+/* -------------------- النافبار -------------------- */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.6rem 1rem;
+}
+.navbar-custom.container{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar-brand {
+    order: 1;
+    margin-right: 0;
+    margin-left:0;
+    gap: 0;
+}
+.navbar-collapse{
+    order: 2;
+    flex-grow: 0;
+}
+.navbar-nav {
+    margin-right: auto;
+    margin-left: 0;
+}
+.lang-switch{
+    order: 3;
+    margin-left: 15px;
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 0 6px;
+    padding: 8px 20px !important;
+    white-space: nowrap;
+    font-size: 0.95rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 1rem;
+    transition: all 0.25s ease;
+}
+.navbar-custom .nav-link:hover i {
+    transform: scale(1.05);
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link.active i {
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-3px);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+    box-shadow: 0 0 10px rgba(0,65,75,0.2);
+    text-decoration: none;
+    color: #005a8c !important;
+}
+.logo-img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.lang-switch {
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    margin-right: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.lang-switch i {
+    color: #ffaa33 !important;
+}
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-toggler {
+    background-color: #eef2f7;
+    border: 1px solid #b0c4de;
+}
+.navbar-toggler-icon {
+    filter: invert(0.3);
+}
+/* -------------------- باقي التنسيقات -------------------- */
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.page-header .badge-glow {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-weight: 800;
+    color: #fff;
+}
+.badge-glow i {
+    color: #ffaa33 !important;
+}
+.hero-title {
+    font-weight: 900;
+    background: linear-gradient(125deg,#fff,#cceeff,#88ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.8rem;
+}
+.hero-sub {
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.4);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-block;
+    color: #f0f9ff;
+}
+.advantage-card {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(14px);
+    border-radius: 32px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.2,0.9,0.4,1.1);
+    border: 1px solid rgba(0,160,224,0.3);
+    height: 100%;
+}
+.advantage-card:hover {
+    transform: translateY(-12px);
+    background: white;
+    border-color: #ffaa33;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+}
+.advantage-icon {
+    font-size: 3.5rem;
+    color: #ffaa33 !important;
+    margin-bottom: 1.2rem;
+    display: inline-block;
+}
+.advantage-card h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg,#0a5f8a,#0088cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+}
+.advantage-card p {
+    color: #2a6285;
+    line-height: 1.6;
+}
+.detail-section {
+    margin-top: 3rem;
+}
+.detail-card {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 28px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0,160,224,0.2);
+    transition: 0.3s;
+}
+.detail-card:hover {
+    background: white;
+    border-color: #ffaa33;
+}
+.detail-card h4 {
+    font-weight: 800;
+    color: #0a5f8a;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.detail-card h4 i {
+    color: #ffaa33 !important;
+}
+.detail-card ul {
+    list-style: none;
+    padding-right: 0;
+}
+.detail-card ul li {
+    margin-bottom: 10px;
+    color: #2a6285;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.detail-card ul li i {
+    color: #ffaa33 !important;
+    width: 24px;
+}
+.glass-form {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(12px);
+}
+.btn-primary {
+    background: #0088cc;
+    border: none;
+    font-weight: 700;
+}
+.btn-primary:hover {
+    background: #00a0e0;
+    transform: scale(1.02);
+}
+.btn-primary i {
+    color: #ffaa33;
+}
+footer {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    margin-top: 70px;
+    padding: 30px 0 25px;
+    border-top: 1px solid rgba(0,100,150,0.2);
+    text-align: center;
+    color: #1f4a6e;
+}
+footer i {
+    color: #ffaa33 !important;
+}
+.animated-icon {
+    animation: pulseGlow 2s infinite;
+}
+@keyframes pulseGlow {
+    0% { text-shadow: 0 0 0 rgba(255,170,51,0); }
+    50% { text-shadow: 0 0 10px rgba(255,170,51,0.6); }
+    100% { text-shadow: 0 0 0 rgba(255,170,51,0); }
+}
+@media (max-width: 992px) {
+    .navbar-custom .nav-link {
+        white-space: normal;
+        padding: 8px 18px !important;
+    }
+    .navbar-nav {
+        margin-right: 0;
+    }
+    .navbar-brand {
+        margin-left: 0;
+    }
+}
+@media (max-width: 768px) { 
+    body { padding-top: 80px; }
+    .hero-title { font-size: 2rem; }
+    .advantage-card { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container"> 
+<a class="navbar-brand d-flex align-items-center" href="index.html" style="gap: 0;">
+<img src="image.png" alt="شعار المعهد" class="logo-img">
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" href="index.html" id="navHome"><i class="fas fa-home"></i> الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link" href="apply.html" id="navApply"><i class="fas fa-edit"></i> التقديم</a></li>
+<li class="nav-item"><a class="nav-link active" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> المزايا</a></li>
+<li class="nav-item"><a class="nav-link" href="department.html" id="navDept"><i class="fas fa-layer-group"></i> الأقسام</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> من نحن</a></li>
+<li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> الاسئلة الشائعة</a></li>
+</ul>
+</div>
+<div class="lang-switch" id="langToggle"><i class="fas fa-globe"></i> English</div>
+</div>
+</nav>
+
+<!-- محتوى صفحة المزايا -->
+<div class="container my-5">
+    <div class="page-header" data-aos="fade-down">
+        <div class="badge-glow">
+            <i class="fas fa-medal animated-icon"></i>
+            <span id="badgeText">لماذا تختار معهدنا؟</span>
+        </div>
+        <h1 class="hero-title mt-3"><span id="title1">مزايا</span> <span id="title2" style="color:#88ccff;">التعليم في المعهد</span></h1>
+        <p class="hero-sub" id="subText">نقدم لك بيئة تعليمية متكاملة وفرصاً لا تُعوض</p>
+    </div>
+
+    <!-- بطاقات المزايا الرئيسية -->
+    <div class="row g-4 mb-5 justify-content-center">
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+            <div class="advantage-card">
+                <i class="fas fa-graduation-cap advantage-icon"></i>
+                <h3 id="card1Title">شهادات معتمدة</h3>
+                <p id="card1Text">شهادات حكومية معترف بها من وزارة التعليم العالي، مع إمكانية تغيير المهنة بالبطاقة الشخصية.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+            <div class="advantage-card">
+                <i class="fas fa-hand-holding-usd advantage-icon"></i>
+                <h3 id="card2Title">تقسيط بدون فوائد</h3>
+                <p id="card2Text">نظام أقساط مرن يناسب الجميع، مصروفات رمزية، وخصومات للدفع المقدم أو الدراسة أونلاين.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+            <div class="advantage-card">
+                <i class="fas fa-laptop-house advantage-icon"></i>
+                <h3 id="card3Title">دراسة أونلاين أو حضوري</h3>
+                <p id="card3Text">حرية الاختيار بين الدراسة بالمعهد أو من المنزل عبر منصة تعليمية متطورة ومحاضرات تفاعلية.</p>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+            <div class="advantage-card">
+                <i class="fas fa-chalkboard-user advantage-icon"></i>
+                <h3 id="card4Title">تدريب عملي مكثف</h3>
+                <p id="card4Text">شراكات مع كبرى الشركات والمؤسسات لتوفير تدريب ميداني حقيقي أثناء فترة الدراسة.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- تفاصيل إضافية -->
+    <div class="detail-section" data-aos="fade-up">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="detail-card">
+                    <h4 id="detail1Title"><i class="fas fa-building"></i> اعتماد أكاديمي متميز</h4>
+                    <ul id="detail1List">
+                        <li><i class="fas fa-check-circle"></i> برامج دراسية مطورة وفق أحدث معايير سوق العمل.</li>
+                        <li><i class="fas fa-check-circle"></i> هيئة تدريس ذات خبرة عالية في المجالات التقنية والهندسية.</li>
+                        <li><i class="fas fa-check-circle"></i> شراكات مع جامعات حكومية ومراكز بحثية.</li>
+                        <li><i class="fas fa-check-circle"></i> شهادات قابلة للمعادلة داخل مصر وخارجها.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-card">
+                    <h4 id="detail2Title"><i class="fas fa-microchip"></i> بيئة تقنية حديثة</h4>
+                    <ul id="detail2List">
+                        <li><i class="fas fa-check-circle"></i> معامل حاسوب مجهزة بأحدث الأجهزة والبرامج.</li>
+                        <li><i class="fas fa-check-circle"></i> أجهزة مساحة متطورة (Total Station، GPS، Laser Scanner).</li>
+                        <li><i class="fas fa-check-circle"></i> منصة تعليمية إلكترونية متكاملة (محاضرات مسجلة، واجبات، اختبارات).</li>
+                        <li><i class="fas fa-check-circle"></i> مكتبة رقمية ضخمة تحتوي على آلاف المراجع التقنية.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-card">
+                    <h4 id="detail3Title"><i class="fas fa-briefcase"></i> دعم مهني وفرص عمل</h4>
+                    <ul id="detail3List">
+                        <li><i class="fas fa-check-circle"></i> مكتب توظيف متخصص يربط الخريجين بسوق العمل.</li>
+                        <li><i class="fas fa-check-circle"></i> ورش عمل ودورات تدريبية مجانية في السيرة الذاتية والمقابلات.</li>
+                        <li><i class="fas fa-check-circle"></i> معارض توظيف دورية بالتعاون مع كبرى الشركات.</li>
+                        <li><i class="fas fa-check-circle"></i> متابعة الخريجين بعد التخرج لضمان اندماجهم المهني.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="detail-card">
+                    <h4 id="detail4Title"><i class="fas fa-users"></i> حياة طلابية نابضة</h4>
+                    <ul id="detail4List">
+                        <li><i class="fas fa-check-circle"></i> أنشطة رياضية وثقافية واجتماعية متنوعة.</li>
+                        <li><i class="fas fa-check-circle"></i> أندية طلابية متخصصة (البرمجة، المساحة، الضيافة).</li>
+                        <li><i class="fas fa-check-circle"></i> رحلات علمية وزيارات ميدانية للشركات.</li>
+                        <li><i class="fas fa-check-circle"></i> دعم نفسي واجتماعي من خلال وحدة الإرشاد الطلابي.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5" data-aos="fade-up">
+        <div class="col-12">
+            <div class="glass-form text-center p-4" style="background:rgba(255,255,255,0.85); border-radius:48px;">
+                <i class="fas fa-trophy fa-2x mb-2" style="color:#ffaa33;"></i>
+                <h4 style="color:#0a5f8a; font-weight:800;" id="joinTitle">انضم إلى كوكبة من المتميزين</h4>
+                <p style="color:#2a6285;" id="joinText">المعهد التكنولوجي بالأقصر هو بوابتك لمستقبل وظيفي مشرق. لا تضيع الفرصة – سجل الآن واستفد من العروض المبكرة.</p>
+                <a href="apply.html" class="btn btn-primary rounded-pill px-5 py-2 mt-2" id="joinBtn"><i class="fas fa-paper-plane"></i> قدّم الآن</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== Footer معدل (مطابق للصفحة الرئيسية) ==================== -->
+<footer class="footer-dark text-center">
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> <strong id="footerAddress">الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p>
+            <i class="fas fa-phone"></i> <strong id="footerPhone">01550464202</strong> &nbsp; 
+            <i class="fab fa-whatsapp"></i> <strong id="footerWhatsapp">01017800290</strong> &nbsp; 
+            <a href="https://www.facebook.com/Luxor.Institute" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+        </p>
+        <div style="margin-top: 20px; display: flex; justify-content: center;">
+            <div style="font-size: 1.1rem; font-family: 'Georgia', 'Times New Roman', serif; display: inline-block; background: #1a1a2e; padding: 6px 18px; border-radius: 40px; box-shadow: 0 0 12px rgba(0,0,0,0.6); border: 1px solid #333a5c;">
+                <span style="color: #ff3333; font-size: 1.3rem; margin: 0 3px; animation: heartbeat 1s ease infinite; display: inline-block;">🎓♥</span>
+                <span style="color: #4a90e2; font-weight: bold;">Designed by </span>
+                <span style="color: #ffaa33; margin-left: 4px;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // إضافة حركة heartbeat المفقودة
+    const style = document.createElement('style');
+    style.textContent = `@keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }`;
+    document.head.appendChild(style);
+
+    const translations = {
+        ar: {
+            navHome: "الرئيسية", navApply: "التقديم", navAdv: "المزايا", navDept: "الأقسام", navAbout: "من نحن", navContact: "تواصل معنا", navFAQ: "الاسئلة الشائعة",
+            badgeText: "لماذا تختار معهدنا؟",
+            title1: "مزايا", title2: "التعليم في المعهد",
+            subText: "نقدم لك بيئة تعليمية متكاملة وفرصاً لا تُعوض",
+            card1Title: "شهادات معتمدة", card1Text: "شهادات حكومية معترف بها من وزارة التعليم العالي، مع إمكانية تغيير المهنة بالبطاقة الشخصية.",
+            card2Title: "تقسيط بدون فوائد", card2Text: "نظام أقساط مرن يناسب الجميع، مصروفات رمزية، وخصومات للدفع المقدم أو الدراسة أونلاين.",
+            card3Title: "دراسة أونلاين أو حضوري", card3Text: "حرية الاختيار بين الدراسة بالمعهد أو من المنزل عبر منصة تعليمية متطورة ومحاضرات تفاعلية.",
+            card4Title: "تدريب عملي مكثف", card4Text: "شراكات مع كبرى الشركات والمؤسسات لتوفير تدريب ميداني حقيقي أثناء فترة الدراسة.",
+            detail1Title: "اعتماد أكاديمي متميز", detail1List: ["برامج دراسية مطورة وفق أحدث معايير سوق العمل.", "هيئة تدريس ذات خبرة عالية في المجالات التقنية والهندسية.", "شراكات مع جامعات حكومية ومراكز بحثية.", "شهادات قابلة للمعادلة داخل مصر وخارجها."],
+            detail2Title: "بيئة تقنية حديثة", detail2List: ["معامل حاسوب مجهزة بأحدث الأجهزة والبرامج.", "أجهزة مساحة متطورة (Total Station، GPS، Laser Scanner).", "منصة تعليمية إلكترونية متكاملة (محاضرات مسجلة، واجبات، اختبارات).", "مكتبة رقمية ضخمة تحتوي على آلاف المراجع التقنية."],
+            detail3Title: "دعم مهني وفرص عمل", detail3List: ["مكتب توظيف متخصص يربط الخريجين بسوق العمل.", "ورش عمل ودورات تدريبية مجانية في السيرة الذاتية والمقابلات.", "معارض توظيف دورية بالتعاون مع كبرى الشركات.", "متابعة الخريجين بعد التخرج لضمان اندماجهم المهني."],
+            detail4Title: "حياة طلابية نابضة", detail4List: ["أنشطة رياضية وثقافية واجتماعية متنوعة.", "أندية طلابية متخصصة (البرمجة، المساحة، الضيافة).", "رحلات علمية وزيارات ميدانية للشركات.", "دعم نفسي واجتماعي من خلال وحدة الإرشاد الطلابي."],
+            joinTitle: "انضم إلى كوكبة من المتميزين", joinText: "المعهد التكنولوجي بالأقصر هو بوابتك لمستقبل وظيفي مشرق. لا تضيع الفرصة – سجل الآن واستفد من العروض المبكرة.", joinBtn: "قدّم الآن",
+            footerAddress: "الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        },
+        en: {
+            navHome: "Home", navApply: "Apply", navAdv: "Advantages", navDept: "Departments", navAbout: "About", navContact: "Contact", navFAQ: "FAQ",
+            badgeText: "Why choose our institute?",
+            title1: "Advantages of", title2: "Education at the Institute",
+            subText: "We provide you with an integrated educational environment and invaluable opportunities",
+            card1Title: "Accredited Certificates", card1Text: "Government certificates recognized by the Ministry of Higher Education, with the possibility of changing your profession on your ID card.",
+            card2Title: "Interest-Free Installments", card2Text: "A flexible installment system suitable for everyone, nominal fees, and discounts for advance payment or online study.",
+            card3Title: "Online or On-Campus Study", card3Text: "Freedom to choose between studying at the institute or from home via an advanced educational platform and interactive lectures.",
+            card4Title: "Intensive Practical Training", card4Text: "Partnerships with major companies and institutions to provide real field training during the study period.",
+            detail1Title: "Distinguished Academic Accreditation", detail1List: ["Advanced study programs according to the latest labor market standards.", "Highly experienced teaching staff in technical and engineering fields.", "Partnerships with government universities and research centers.", "Certificates eligible for equivalency inside and outside Egypt."],
+            detail2Title: "Modern Technological Environment", detail2List: ["Computer labs equipped with the latest hardware and software.", "Advanced surveying equipment (Total Station, GPS, Laser Scanner).", "Integrated e-learning platform (recorded lectures, assignments, exams).", "Huge digital library containing thousands of technical references."],
+            detail3Title: "Professional Support & Job Opportunities", detail3List: ["Specialized employment office connecting graduates to the job market.", "Free workshops and training courses on CV writing and interviews.", "Periodic job fairs in cooperation with major companies.", "Follow-up of graduates after graduation to ensure their professional integration."],
+            detail4Title: "Vibrant Student Life", detail4List: ["Varied sports, cultural, and social activities.", "Specialized student clubs (Programming, Surveying, Hospitality).", "Scientific trips and field visits to companies.", "Psychological and social support through the Student Counseling Unit."],
+            joinTitle: "Join the constellation of distinguished individuals", joinText: "The Technological Institute in Luxor is your gateway to a bright professional future. Don't miss the opportunity – register now and benefit from early offers.", joinBtn: "Apply Now",
+            footerAddress: "Luxor - Mansheyat Ahmed Orabi, next to Salah El-Din Mosque",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updateList(containerId, itemsArray) {
+        const container = document.getElementById(containerId);
+        if (container) {
+            container.innerHTML = itemsArray.map(item => `<li><i class="fas fa-check-circle"></i> ${item}</li>`).join('');
+        }
+    }
+
+    function updateLanguage() {
+        const t = translations[currentLang];
+        
+        document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> ${t.navHome}`;
+        document.getElementById('navApply').innerHTML = `<i class="fas fa-edit"></i> ${t.navApply}`;
+        document.getElementById('navAdv').innerHTML = `<i class="fas fa-gem"></i> ${t.navAdv}`;
+        document.getElementById('navDept').innerHTML = `<i class="fas fa-layer-group"></i> ${t.navDept}`;
+        document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> ${t.navAbout}`;
+        document.getElementById('navContact').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.navContact}`;
+        document.getElementById('navFAQ').innerHTML = `<i class="fas fa-question-circle"></i> ${t.navFAQ}`;
+        
+        document.getElementById('badgeText').innerText = t.badgeText;
+        document.getElementById('title1').innerText = t.title1;
+        document.getElementById('title2').innerText = t.title2;
+        document.getElementById('subText').innerText = t.subText;
+        
+        document.getElementById('card1Title').innerText = t.card1Title;
+        document.getElementById('card1Text').innerText = t.card1Text;
+        document.getElementById('card2Title').innerText = t.card2Title;
+        document.getElementById('card2Text').innerText = t.card2Text;
+        document.getElementById('card3Title').innerText = t.card3Title;
+        document.getElementById('card3Text').innerText = t.card3Text;
+        document.getElementById('card4Title').innerText = t.card4Title;
+        document.getElementById('card4Text').innerText = t.card4Text;
+        
+        document.getElementById('detail1Title').innerHTML = `<i class="fas fa-building"></i> ${t.detail1Title}`;
+        document.getElementById('detail2Title').innerHTML = `<i class="fas fa-microchip"></i> ${t.detail2Title}`;
+        document.getElementById('detail3Title').innerHTML = `<i class="fas fa-briefcase"></i> ${t.detail3Title}`;
+        document.getElementById('detail4Title').innerHTML = `<i class="fas fa-users"></i> ${t.detail4Title}`;
+        updateList('detail1List', t.detail1List);
+        updateList('detail2List', t.detail2List);
+        updateList('detail3List', t.detail3List);
+        updateList('detail4List', t.detail4List);
+        
+        document.getElementById('joinTitle').innerText = t.joinTitle;
+        document.getElementById('joinText').innerText = t.joinText;
+        document.getElementById('joinBtn').innerHTML = `<i class="fas fa-paper-plane"></i> ${t.joinBtn}`;
+        
+        document.getElementById('footerAddress').innerText = t.footerAddress;
+        document.getElementById('footerPhone').innerText = t.footerPhone;
+        document.getElementById('footerWhatsapp').innerText = t.footerWhatsapp;
+        
+        document.getElementById('langToggle').innerHTML = `<i class="fas fa-globe"></i> ${currentLang === 'ar' ? 'English' : 'العربية'}`;
+        
+        document.documentElement.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+        document.documentElement.setAttribute('lang', currentLang);
+        document.body.style.direction = currentLang === 'ar' ? 'rtl' : 'ltr';
+        document.body.style.textAlign = currentLang === 'ar' ? 'right' : 'left';
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    });
+
+    updateLanguage();
+</script>
+</body>
+</html>

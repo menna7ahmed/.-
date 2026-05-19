@@ -1,0 +1,699 @@
+<link rel="icon" type="image/png" sizes="32x32" href="image.png">
+<link rel="apple-touch-icon" href="image.png">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأسئلة الشائعة | المعهد التكنولوجي بالأقصر</title>
+<!-- Bootstrap 5 RTL -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- خط Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<!-- Font Awesome 6 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+body {
+    padding-top: 90px;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+
+/* إضافة حركة heartbeat */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* -------------------- النافبار (جميع العناصر في خط مستقيم) -------------------- */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.5rem 1rem;
+}
+.navbar-custom .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+}
+.navbar-brand {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    order: 1;
+}
+.logo-img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: #ffffff;
+    padding: 5px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.navbar-collapse {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    order: 2;
+}
+.navbar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    margin: 0;
+}
+.lang-switch {
+    flex-shrink: 0;
+    margin: 0;
+    order: 3;
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+.lang-switch i {
+    color: #ffaa33 !important;
+}
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 0;
+    padding: 8px 18px !important;
+    white-space: nowrap;
+    font-size: 0.9rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 0.9rem;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-3px);
+}
+.navbar-toggler {
+    display: none;
+}
+
+/* تم إخفاء أيقونة السهم الخاصة بـ dropdown-toggle */
+.dropdown-toggle::after {
+    display: none !important;
+}
+
+/* القائمة المنسدلة */
+.dropdown-menu {
+    background: rgba(255, 255, 245, 0.97) !important;
+    backdrop-filter: blur(12px);
+    border-radius: 24px !important;
+    border: 1px solid rgba(0, 160, 255, 0.5) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25), 0 0 20px rgba(0, 160, 255, 0.6) !important;
+    padding: 10px 0 !important;
+    min-width: 280px !important;
+    margin-top: 10px !important;
+    animation: fadeInDown 0.3s ease-out !important;
+}
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.dropdown-item {
+    padding: 12px 20px !important;
+    transition: all 0.25s ease !important;
+    border-radius: 16px !important;
+    margin: 3px 8px !important;
+    width: auto !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+}
+.dropdown-item i {
+    color: #ffaa33 !important;
+    font-size: 1.15rem;
+    width: 32px;
+    text-align: center;
+}
+.dropdown-item span {
+    color: #1e4663 !important;
+    font-weight: 800 !important;
+    font-size: 0.95rem;
+}
+.dropdown-item:hover {
+    background: linear-gradient(95deg, #ffaa33, #ffcc66) !important;
+    transform: translateX(-6px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(255, 170, 51, 0.4);
+}
+.dropdown-item:hover span, .dropdown-item:hover i {
+    color: #0a2f3f !important;
+}
+.dropdown-item:hover i {
+    transform: scale(1.1);
+}
+
+@media (max-width: 1100px) {
+    .navbar-custom .nav-link { padding: 8px 12px !important; font-size: 0.8rem; gap: 6px; }
+    .navbar-nav { gap: 3px; }
+}
+@media (max-width: 992px) {
+    .navbar-toggler { display: block; }
+    .navbar-custom .container { flex-wrap: wrap; }
+    .navbar-collapse { flex-basis: 100%; order: 3; margin-top: 10px; }
+    .navbar-nav { flex-wrap: wrap; justify-content: center; }
+    .lang-switch { order: 2; margin-right: auto; }
+    .navbar-brand { order: 1; }
+    .dropdown-menu { position: static !important; width: 100%; margin-top: 5px; animation: none; }
+}
+@media (max-width: 768px) { 
+    body { padding-top: 80px; } 
+}
+
+/* تنسيقات صفحة الأسئلة الشائعة */
+.page-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+.page-header .badge-glow {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    font-weight: 800;
+    color: #fff;
+}
+.page-header .badge-glow i {
+    color: #ffaa33 !important;
+    font-size: 1.2rem;
+}
+.hero-title {
+    font-weight: 900;
+    background: linear-gradient(125deg,#fff,#cceeff,#88ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.8rem;
+}
+.hero-sub {
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.4);
+    border-radius: 60px;
+    padding: 8px 24px;
+    display: inline-block;
+    color: #f0f9ff;
+}
+/* Accordion */
+.accordion {
+    --bs-accordion-bg: rgba(255,255,255,0.9);
+    --bs-accordion-border-color: rgba(0,65,75,0.4);
+    --bs-accordion-btn-bg: rgba(255,255,255,0.85);
+    --bs-accordion-active-bg: rgba(0,65,75,0.08);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(0,65,75,0.35);
+    --bs-accordion-active-color: #00414B;
+    --bs-accordion-btn-color: #0a2a44;
+}
+.accordion-item {
+    border-radius: 32px !important;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(8px);
+}
+.accordion-button {
+    font-weight: 800;
+    padding: 1.2rem;
+    font-size: 1.1rem;
+    gap: 12px;
+}
+.accordion-button i {
+    color: #ffaa33 !important;
+    font-size: 1.2rem;
+    transition: all 0.2s ease;
+    margin-left: 12px;
+}
+.accordion-button:not(.collapsed) i {
+    transform: scale(1.05);
+    color: #e68a00 !important;
+}
+.accordion-button:not(.collapsed) {
+    color: #00414B;
+    background: rgba(0,65,75,0.05);
+}
+.accordion-body {
+    background: rgba(255,255,255,0.8);
+    color: #2a6285;
+    line-height: 1.7;
+    padding: 1.5rem;
+}
+.contact-link {
+    display: inline-block;
+    margin: 5px 0;
+    color: #2a6285;
+    text-decoration: none;
+    font-weight: 600;
+}
+.contact-link:hover {
+    color: #00414B;
+    text-decoration: underline;
+}
+footer {
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(12px);
+    margin-top: 70px;
+    padding: 30px 0 25px;
+    border-top: 1px solid rgba(0,100,150,0.2);
+    text-align: center;
+    color: #1f4a6e;
+}
+footer i {
+    color: #ffaa33 !important;
+    margin-left: 5px;
+    font-size: 0.9rem;
+}
+.animated-icon {
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { opacity: 0.8; transform: scale(1);}
+    50% { opacity: 1; transform: scale(1.02);}
+    100% { opacity: 0.8; transform: scale(1);}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== النافبار (بدون أي سهم) ==================== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container"> 
+    <a class="navbar-brand" href="index.html">
+        <img src="image.png" alt="شعار المعهد" class="logo-img">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html" id="navHome"><i class="fas fa-home"></i> الرئيسية</a></li>
+            <li class="nav-item"><a class="nav-link" href="apply.html" id="navApply"><i class="fas fa-edit"></i> التقديم</a></li>
+            <li class="nav-item"><a class="nav-link" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> المزايا</a></li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="deptsDropdownLink" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="display: inline-flex; align-items: center; gap: 8px;">
+                    <i class="fas fa-layer-group"></i> <span id="navDeptText">الأقسام</span>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="deptsDropdownLink">
+                    <li><a class="dropdown-item" href="tecnology.html"><i class="fas fa-laptop-code"></i> <span id="deptName1">تكنولوجيا الحاسبات ونظم المعلومات والذكاء الاصطناعي</span></a></li>
+                    <li><a class="dropdown-item" href="space.html"><i class="fas fa-draw-polygon"></i> <span id="deptName2">تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية</span></a></li>
+                    <li><a class="dropdown-item" href="tourism.html"><i class="fas fa-hotel"></i> <span id="deptName3">تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية</span></a></li>
+                    <li><a class="dropdown-item" href="design.html"><i class="fas fa-palette"></i> <span id="deptName4">تكنولوجيا الديكور والتصميم الداخلي</span></a></li>
+                    <li><a class="dropdown-item" href="busniss.html"><i class="fas fa-chart-line"></i> <span id="deptName5">تكنولوجيا إدارة الأعمال والتسويق الرقمي</span></a></li>
+                </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> من نحن</a></li>
+            <li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> تواصل معنا</a></li>
+            <li class="nav-item"><a class="nav-link active" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> الاسئلة الشائعة</a></li>
+        </ul>
+    </div>
+    <div class="lang-switch" id="langToggle">
+        <i class="fas fa-globe"></i> English
+    </div>
+</div>
+</nav>
+
+<!-- ==================== المحتوى الرئيسي ==================== -->
+<div class="container my-5">
+    <div class="page-header" data-aos="fade-down">
+        <div class="badge-glow">
+            <i class="fas fa-question-circle animated-icon"></i>
+            <span id="badgeText">الأسئلة الشائعة</span>
+        </div>
+        <h1 class="hero-title mt-3"><span id="title1">كل ما تريد</span> <span id="title2" style="color:#88ccff;">معرفته عن المعهد</span></h1>
+        <p class="hero-sub" id="subText">إجابات على أهم استفساراتكم</p>
+    </div>
+
+    <div class="accordion" id="faqAccordion" data-aos="fade-up">
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    <i class="fas fa-graduation-cap"></i> <span id="q1">ما هي التخصصات المتاحة في المعهد؟</span>
+                </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a1">
+                    يقدم المعهد التكنولوجي بالأقصر خمسة تخصصات رئيسية معتمدة من وزارة التربية والتعليم والتعليم الفني:<br>
+                    <strong>1. تكنولوجيا الحاسبات ونظم المعلومات الإدارية والذكاء الاصطناعي</strong><br>
+                    <strong>2. تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية</strong><br>
+                    <strong>3. تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية</strong><br>
+                    <strong>4. تكنولوجيا التصميم الداخلي والديكور</strong><br>
+                    <strong>5. برنامج تكنولوجيا العلوم التجارية وإدارة الأعمال</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                    <i class="fas fa-chart-line"></i> <span id="q2">ما هي نسبة القبول في المعهد؟</span>
+                </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a2">
+                    يقبل المعهد الطلاب الحاصلين على شهادة الثانوية العامة أو ما يعادلها بنسبة 50% فأكثر، كما يقبل خريجي الدبلومات الفنية (صناعي، تجاري، زراعي) والمؤهلات فوق المتوسطة.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                    <i class="fas fa-hand-holding-usd"></i> <span id="q3">هل يوجد نظام تقسيط للمصروفات؟</span>
+                </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a3">
+                    نعم، يوفر المعهد نظام تقسيط مرن بدون فوائد، حيث يبلغ القسط الشهري 2500 جنيه. كما توجد خصومات للدفع الكاش وللدراسة أونلاين.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                    <i class="fas fa-scroll"></i> <span id="q4">هل الشهادة معتمدة؟ وما هي قيمتها في سوق العمل؟</span>
+                </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a4">
+                    الشهادة صادرة من معهد تكنولوجي حكومي معترف به من وزارة التربية والتعليم والتعليم الفني، وتمنح الخريج حق تغيير المهنة بالبطاقة الشخصية، وهي تؤهل للعمل في القطاعين العام والخاص.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                    <i class="fas fa-chalkboard-user"></i> <span id="q5">هل يمكن الدراسة أونلاين؟</span>
+                </button>
+            </h2>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a5">
+                    نعم، يوفر المعهد نظام دراسة مرن يجمع بين الحضور المباشر والتعلم عن بُعد عبر منصة إلكترونية متكاملة، مع محاضرات تفاعلية مباشرة.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+                    <i class="fas fa-handshake"></i> <span id="q6">ما هي فرص العمل المتاحة للخريجين؟</span>
+                </button>
+            </h2>
+            <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a6">
+                    يتمتع خريجو المعهد بفرص عمل واسعة في القطاعات التالية:<br>
+                    <strong>- تكنولوجيا المعلومات:</strong> مطور برمجيات، محلل بيانات، أخصائي أمن سيبراني.<br>
+                    <strong>- المساحة:</strong> مساح مواقع، أخصائي نظم معلومات جغرافية.<br>
+                    <strong>- الضيافة الجوية والسياحة:</strong> مضيف طيران، موظف استقبال فنادق.<br>
+                    <strong>- إدارة الأعمال:</strong> مدير أعمال، محلل مالي، مسؤول تسويق.<br>
+                    <strong>- التصميم الداخلي:</strong> مصمم ديكور، مستشار تصميم.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7">
+                    <i class="fas fa-hourglass-half"></i> <span id="q7">ما هي مدة الدراسة في المعهد؟</span>
+                </button>
+            </h2>
+            <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a7">
+                    مدة الدراسة سنتان دراسيتان (أربعة فصول دراسية) يحصل بعدها الطالب على دبلوم فوق متوسط في التخصص المختار.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8">
+                    <i class="fas fa-location-dot"></i> <span id="q8">أين يقع المعهد؟</span>
+                </button>
+            </h2>
+            <div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a8">
+                    يقع المعهد في مدينة الأقصر، منطقة المنشية أحمد عرابي، بجوار مسجد صلاح الدين.
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq9">
+                    <i class="fas fa-phone-alt"></i> <span id="q9">كيف يمكنني التواصل مع إدارة المعهد؟</span>
+                </button>
+            </h2>
+            <div id="faq9" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a9" style="line-height: 2;">
+                    <div><i class="fas fa-phone" style="color:#ffaa33; width: 30px;"></i> <strong>الهاتف:</strong> <a href="tel:+201550464202" class="contact-link">01550464202</a></div>
+                    <div><i class="fab fa-whatsapp" style="color:#ffaa33; width: 30px;"></i> <strong>واتساب:</strong> <a href="https://wa.me/201550464202" target="_blank" class="contact-link">01017800290</a></div>
+                    <div><i class="fas fa-envelope" style="color:#ffaa33; width: 30px;"></i> <strong>البريد الإلكتروني:</strong> <a href="mailto:technologycin94@gmail.com" class="contact-link">technologycin94@gmail.com</a></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq10">
+                    <i class="fas fa-calendar-check"></i> <span id="q10">هل هناك مواعيد محددة للتقديم؟</span>
+                </button>
+            </h2>
+            <div id="faq10" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body" id="a10">
+                    التقديم مفتوح من شهر يوليو حتى قبل نهاية الترم الأول، ويُنصح بالتقديم المبكر لضمان الحصول على مقعد في التخصص المطلوب.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== Footer معدل (مطابق تماماً للصفحة الرئيسية) ==================== -->
+<footer>
+    <div class="container">
+        <p><i class="fas fa-map-marker-alt"></i> <strong id="footerAddress">الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p>
+            <i class="fas fa-phone"></i> <strong id="footerPhone">01550464202</strong> &nbsp; 
+            <i class="fab fa-whatsapp"></i> <strong id="footerWhatsapp">01017800290</strong> &nbsp; 
+            <a href="https://www.facebook.com/Luxor.Institute" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+        </p>
+        <div style="margin-top: 20px; display: flex; justify-content: center;">
+            <div style="font-size: 1.1rem; font-family: 'Georgia', 'Times New Roman', serif; display: inline-block; background: #1a1a2e; padding: 6px 18px; border-radius: 40px; box-shadow: 0 0 12px rgba(0,0,0,0.6); border: 1px solid #333a5c;">
+                <span style="color: #ff3333; font-size: 1.3rem; margin: 0 3px; animation: heartbeat 1s ease infinite; display: inline-block;">🎓♥</span>
+                <span style="color: #4a90e2; font-weight: bold;">Designed by </span>
+                <span style="color: #ffaa33; margin-left: 4px;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    // ==================== الترجمة ====================
+    const translations = {
+        ar: {
+            navHome: "الرئيسية", navApply: "التقديم", navAdv: "المزايا", navDept: "الأقسام", 
+            navAbout: "من نحن", navContact: "تواصل معنا", navFAQ: "الاسئلة الشائعة",
+            deptName1: "تكنولوجيا الحاسبات ونظم المعلومات والذكاء الاصطناعي",
+            deptName2: "تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية",
+            deptName3: "تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية",
+            deptName4: "تكنولوجيا الديكور والتصميم الداخلي",
+            deptName5: "تكنولوجيا إدارة الأعمال والتسويق الرقمي",
+            badgeText: "الأسئلة الشائعة",
+            title1: "كل ما تريد", title2: "معرفته عن المعهد",
+            subText: "إجابات على أهم استفساراتكم",
+            q1: "ما هي التخصصات المتاحة في المعهد؟",
+            a1: "يقدم المعهد التكنولوجي بالأقصر خمسة تخصصات رئيسية معتمدة من وزارة التربية والتعليم والتعليم الفني:<br><strong>1. تكنولوجيا الحاسبات ونظم المعلومات الإدارية والذكاء الاصطناعي</strong><br><strong>2. تكنولوجيا المساحة والخرائط ونظم المعلومات الجغرافية</strong><br><strong>3. تكنولوجيا إدارة الفندقة والسياحة والضيافة الجوية</strong><br><strong>4. تكنولوجيا التصميم الداخلي والديكور</strong><br><strong>5. برنامج تكنولوجيا العلوم التجارية وإدارة الأعمال</strong>",
+            q2: "ما هي نسبة القبول في المعهد؟",
+            a2: "يقبل المعهد الطلاب الحاصلين على شهادة الثانوية العامة أو ما يعادلها بنسبة 50% فأكثر، كما يقبل خريجي الدبلومات الفنية.",
+            q3: "هل يوجد نظام تقسيط للمصروفات؟",
+            a3: "نعم، يوفر المعهد نظام تقسيط مرن بدون فوائد، حيث يبلغ القسط الشهري 2500 جنيه. كما توجد خصومات للدفع الكاش وللدراسة أونلاين.",
+            q4: "هل الشهادة معتمدة؟ وما هي قيمتها في سوق العمل؟",
+            a4: "الشهادة صادرة من معهد تكنولوجي حكومي معترف به من وزارة التربية والتعليم والتعليم الفني، وتمنح الخريج حق تغيير المهنة بالبطاقة الشخصية، وهي تؤهل للعمل في القطاعين العام والخاص.",
+            q5: "هل يمكن الدراسة أونلاين؟",
+            a5: "نعم، يوفر المعهد نظام دراسة مرن يجمع بين الحضور المباشر والتعلم عن بُعد عبر منصة إلكترونية متكاملة.",
+            q6: "ما هي فرص العمل المتاحة للخريجين؟",
+            a6: "يتمتع خريجو المعهد بفرص عمل واسعة في القطاعات التالية:<br><strong>- تكنولوجيا المعلومات:</strong> مطور برمجيات، محلل بيانات.<br><strong>- المساحة:</strong> مساح مواقع، أخصائي نظم معلومات جغرافية.<br><strong>- الضيافة الجوية:</strong> مضيف طيران، موظف استقبال فنادق.<br><strong>- إدارة الأعمال:</strong> مدير أعمال، محلل مالي.<br><strong>- التصميم الداخلي:</strong> مصمم ديكور، مستشار تصميم.",
+            q7: "ما هي مدة الدراسة في المعهد؟",
+            a7: "مدة الدراسة سنتان دراسيتان (أربعة فصول دراسية) يحصل بعدها الطالب على دبلوم فوق متوسط في التخصص المختار.",
+            q8: "أين يقع المعهد؟",
+            a8: "يقع المعهد في مدينة الأقصر، منطقة المنشية أحمد عرابي، بجوار مسجد صلاح الدين.",
+            q9: "كيف يمكنني التواصل مع إدارة المعهد؟",
+            a9: "<div><i class='fas fa-phone' style='color:#ffaa33; width: 30px;'></i> <strong>الهاتف:</strong> <a href='tel:+201550464202' class='contact-link'>01550464202</a></div><div><i class='fab fa-whatsapp' style='color:#ffaa33; width: 30px;'></i> <strong>واتساب:</strong> <a href='https://wa.me/201550464202' target='_blank' class='contact-link'>01017800290</a></div><div><i class='fas fa-envelope' style='color:#ffaa33; width: 30px;'></i> <strong>البريد الإلكتروني:</strong> <a href='mailto:technologycin94@gmail.com' class='contact-link'>technologycin94@gmail.com</a></div>",
+            q10: "هل هناك مواعيد محددة للتقديم؟",
+            a10: "التقديم مفتوح من شهر يوليو حتى قبل نهاية الترم الأول، ويُنصح بالتقديم المبكر لضمان الحصول على مقعد في التخصص المطلوب.",
+            footerAddress: "الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        },
+        en: {
+            navHome: "Home", navApply: "Apply", navAdv: "Advantages", navDept: "Departments",
+            navAbout: "About Us", navContact: "Contact Us", navFAQ: "FAQ",
+            deptName1: "Computer Technology, Information Systems & AI",
+            deptName2: "Surveying, Mapping & Geographic Information Systems",
+            deptName3: "Hospitality Management, Tourism & Aviation Hospitality",
+            deptName4: "Decoration & Interior Design Technology",
+            deptName5: "Business Administration & Digital Marketing Technology",
+            badgeText: "Frequently Asked Questions",
+            title1: "Everything you want", title2: "to know about the institute",
+            subText: "Answers to your most important inquiries",
+            q1: "What specializations are available?",
+            a1: "The institute offers five main specializations accredited by the Ministry of Education:<br><strong>1. Computer Technology, Information Systems & AI</strong><br><strong>2. Surveying, Mapping & GIS Technology</strong><br><strong>3. Hospitality, Tourism & Aviation Management</strong><br><strong>4. Interior Design & Decoration Technology</strong><br><strong>5. Commercial Sciences & Business Administration</strong>",
+            q2: "What is the acceptance rate?",
+            a2: "The institute accepts students with a high school diploma or equivalent with 50% or more, as well as technical diploma graduates.",
+            q3: "Is there an installment system?",
+            a3: "Yes, flexible interest-free installments of 2500 EGP/month. Discounts for cash and online study.",
+            q4: "Is the certificate accredited?",
+            a4: "The certificate is issued by a government technological institute recognized by the Ministry of Education, granting graduates the right to change their profession on ID, qualifying them for public and private sectors.",
+            q5: "Can I study online?",
+            a5: "Yes, a flexible system combining in-person and distance learning via an integrated platform.",
+            q6: "What job opportunities are available?",
+            a6: "Graduates enjoy wide opportunities in the following sectors:<br><strong>- IT sector:</strong> Software Developer, Data Analyst.<br><strong>- Surveying:</strong> Site Surveyor, GIS Specialist.<br><strong>- Aviation Hospitality:</strong> Flight Attendant, Hotel Reception.<br><strong>- Business Administration:</strong> Business Manager, Financial Analyst.<br><strong>- Interior Design:</strong> Interior Designer, Design Consultant.",
+            q7: "How long is the study period?",
+            a7: "Two academic years (four semesters), leading to a higher diploma.",
+            q8: "Where is the institute located?",
+            a8: "Luxor city, Mansheyat Ahmed Orabi area, next to Salah El-Din Mosque.",
+            q9: "How to contact the administration?",
+            a9: "<div><i class='fas fa-phone' style='color:#ffaa33; width: 30px;'></i> <strong>Phone:</strong> <a href='tel:+201550464202' class='contact-link'>01550464202</a></div><div><i class='fab fa-whatsapp' style='color:#ffaa33; width: 30px;'></i> <strong>WhatsApp:</strong> <a href='https://wa.me/201550464202' target='_blank' class='contact-link'>01017800290</a></div><div><i class='fas fa-envelope' style='color:#ffaa33; width: 30px;'></i> <strong>Email:</strong> <a href='mailto:technologycin94@gmail.com' class='contact-link'>technologycin94@gmail.com</a></div>",
+            q10: "Are there specific deadlines?",
+            a10: "Applications open from July until the end of the first semester. Early application is recommended.",
+            footerAddress: "Luxor - Mansheyat Ahmed Orabi, next to Salah El-Din Mosque",
+            footerPhone: "01550464202",
+            footerWhatsapp: "01017800290"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function updateLanguage() {
+        const t = translations[currentLang];
+        
+        // تحديث النصوص في النافبار
+        document.getElementById('navHome').innerHTML = `<i class="fas fa-home"></i> ${t.navHome}`;
+        document.getElementById('navApply').innerHTML = `<i class="fas fa-edit"></i> ${t.navApply}`;
+        document.getElementById('navAdv').innerHTML = `<i class="fas fa-gem"></i> ${t.navAdv}`;
+        const navDeptSpan = document.getElementById('navDeptText');
+        if(navDeptSpan) navDeptSpan.innerText = t.navDept;
+        document.getElementById('navAbout').innerHTML = `<i class="fas fa-info-circle"></i> ${t.navAbout}`;
+        document.getElementById('navContact').innerHTML = `<i class="fas fa-phone-alt"></i> ${t.navContact}`;
+        document.getElementById('navFAQ').innerHTML = `<i class="fas fa-question-circle"></i> ${t.navFAQ}`;
+        
+        // تحديث أسماء الأقسام
+        document.getElementById('deptName1').innerText = t.deptName1;
+        document.getElementById('deptName2').innerText = t.deptName2;
+        document.getElementById('deptName3').innerText = t.deptName3;
+        document.getElementById('deptName4').innerText = t.deptName4;
+        document.getElementById('deptName5').innerText = t.deptName5;
+        
+        // تحديث الهيدر
+        document.getElementById('badgeText').innerText = t.badgeText;
+        document.getElementById('title1').innerText = t.title1;
+        document.getElementById('title2').innerText = t.title2;
+        document.getElementById('subText').innerText = t.subText;
+        
+        // تحديث الأسئلة والأجوبة (FAQ)
+        for (let i = 1; i <= 10; i++) {
+            const qElem = document.getElementById(`q${i}`);
+            const aElem = document.getElementById(`a${i}`);
+            if (qElem) qElem.innerText = t[`q${i}`];
+            if (aElem) aElem.innerHTML = t[`a${i}`];
+        }
+        
+        // تحديث الفوتر
+        document.getElementById('footerAddress').innerText = t.footerAddress;
+        document.getElementById('footerPhone').innerText = t.footerPhone;
+        document.getElementById('footerWhatsapp').innerText = t.footerWhatsapp;
+        
+        // تحديث نص زر التبديل
+        const langBtn = document.getElementById('langToggle');
+        if (currentLang === 'ar') {
+            langBtn.innerHTML = `<i class="fas fa-globe"></i> English`;
+        } else {
+            langBtn.innerHTML = `<i class="fas fa-globe"></i> العربية`;
+        }
+        
+        // تغيير اتجاه الصفحة (RTL / LTR) وضبط لغة html
+        if (currentLang === 'ar') {
+            document.documentElement.setAttribute('dir', 'rtl');
+            document.documentElement.setAttribute('lang', 'ar');
+        } else {
+            document.documentElement.setAttribute('dir', 'ltr');
+            document.documentElement.setAttribute('lang', 'en');
+        }
+        
+        AOS.refresh();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    });
+
+    updateLanguage();
+</script>
+</body>
+</html>

@@ -1,0 +1,964 @@
+<link rel="icon" type="image/png" sizes="32x32" href="image.png">
+<link rel="apple-touch-icon" href="image.png">   
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>المعهد التكنولوجي بالأقصر | الرئيسية</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+:root {
+    --primary: #0a5f8a;
+    --accent: #ffaa33;
+    --dark-bg: rgba(2,15,30,0.92);
+}
+
+body {
+    padding-top: 90px;
+    background: #0a0f1e;
+    overflow-x: hidden;
+    position: relative;
+}
+body {
+    background: url('https://images.pexels.com/photos/1181263/pexels-photo-1181263.jpeg?auto=compress&cs=tinysrgb&w=1600') no-repeat center center fixed;
+    background-size: cover;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(145deg, rgba(2,15,30,0.92), rgba(0,5,15,0.96));
+    z-index: -1;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar-custom {
+    background: rgba(255, 255, 245, 0.98) !important;
+    backdrop-filter: blur(0px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0, 120, 200, 0.2);
+    padding: 0.5rem 1rem;
+}
+.navbar-brand {
+    order: 1;
+    margin: 0;
+}
+.navbar-collapse {
+    order: 2;
+    flex-grow: 0;
+}
+.navbar-nav {
+    margin-right: auto;
+    margin-left: 0;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+[dir="ltr"] .navbar-nav {
+    margin-right: 0;
+    margin-left: auto;
+}
+.lang-switch {
+    order: 3;
+    margin-left: 10px;
+    margin-right: 0;
+}
+[dir="ltr"] .lang-switch {
+    margin-left: 0;
+    margin-right: 10px;
+}
+.navbar-custom .nav-link {
+    color: #1e2f3f !important;
+    font-weight: 700;
+    margin: 2px 4px;
+    padding: 7px 14px !important;
+    white-space: nowrap;
+    font-size: 0.88rem;
+    border: 1.5px solid rgba(0, 100, 150, 0.25);
+    border-radius: 60px;
+    transition: 0.25s;
+    background: rgba(240, 248, 255, 0.5);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.navbar-custom .nav-link i {
+    color: #ffaa33 !important;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+}
+.navbar-custom .nav-link:hover i,
+.navbar-custom .nav-link.active i {
+    color: #e68a00 !important;
+}
+.navbar-custom .nav-link:hover {
+    border-color: #00414B;
+    background: #e0f0f2;
+    transform: translateY(-2px);
+    color: #005a8c !important;
+}
+.navbar-custom .nav-link.active {
+    border-color: #00414B;
+    background: #d4e9ec;
+    box-shadow: 0 0 10px rgba(0,65,75,0.2);
+    color: #005a8c !important;
+}
+.logo-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 4px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    object-fit: contain;
+}
+.lang-switch {
+    background: #eef2f7;
+    border-radius: 40px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid #bdd4e8;
+    font-weight: 800;
+    color: #1e4663;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    white-space: nowrap;
+}
+.lang-switch i { color: #ffaa33 !important; }
+.lang-switch:hover {
+    background: #d4e3f5;
+    color: #003057;
+    border-color: #00414B;
+    transform: scale(1.02);
+}
+.navbar-toggler {
+    background-color: #eef2f7;
+    border: 1px solid #b0c4de;
+}
+.navbar-toggler-icon { filter: invert(0.3); }
+
+/* ==================== HERO ==================== */
+.hero-section {
+    min-height: auto;
+    padding: 20px 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+.circular-board {
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(16px);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    border: 2px solid rgba(0,160,224,0.5);
+    box-shadow: 0 0 40px rgba(0,150,255,0.2);
+    animation: float 4s ease-in-out infinite;
+    overflow: hidden;
+    padding: 10px;
+    transition: 0.3s;
+}
+.circular-board:hover {
+    border-color: #ffaa33;
+    transform: scale(1.03);
+}
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+.circular-board .circular-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+.hero-title {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 900;
+    background: linear-gradient(125deg, #fff, #cceeff, #88ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+.hero-title span {
+    font-style: italic;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ffe6b0, #ffc285);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.hero-sub {
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    color: #f0fcff;
+    font-weight: 600;
+    background: rgba(0,0,0,0.4);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 18px;
+    border-radius: 60px;
+    backdrop-filter: blur(6px);
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+}
+.animated-slide {
+    display: inline-block;
+    animation: slideHorizontal 2.5s infinite ease-in-out;
+}
+@keyframes slideHorizontal {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+.apply-btn-hero {
+    background: linear-gradient(105deg, #0b5f8c, #0088cc);
+    border: none;
+    color: white;
+    border-radius: 60px;
+    padding: 12px 30px;
+    font-weight: 800;
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    transition: 0.4s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+.apply-btn-hero i { color: #ffaa33 !important; }
+.apply-btn-hero:hover {
+    transform: scale(1.07);
+    background: linear-gradient(105deg, #0e7aac, #00a0e0);
+    box-shadow: 0 0 25px rgba(0,160,255,0.8);
+    color: white;
+}
+
+/* ==================== CARDS ==================== */
+.card-tech {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(0,160,224,0.3);
+    border-radius: 28px;
+    transition: 0.4s;
+    color: #1f4a6e;
+}
+.card-tech:hover {
+    transform: translateY(-10px);
+    background: white;
+    border-color: #ffaa33;
+    box-shadow: 0 22px 40px rgba(0,0,0,0.2);
+}
+.card-tech i {
+    font-size: 2.2rem;
+    color: #ffaa33 !important;
+    margin-bottom: 0.6rem;
+}
+.card-tech h5 {
+    font-weight: 800;
+    margin: 10px 0 6px;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    background: linear-gradient(120deg, #0a5f8a, #0088cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.card-tech p {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+}
+.bold-italic { font-weight: 800; font-style: italic; color: #c96f0e; }
+
+/* ==================== GALLERY ==================== */
+.small-gallery { margin: 2rem 0; }
+.gallery-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.gallery-title h2 {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff, #cceeff, #88ccff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.gallery-title h2 i {
+    color: #ffaa33 !important;
+    font-size: clamp(1.4rem, 4vw, 1.9rem);
+}
+.small-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    justify-items: center;
+    align-items: center;
+    max-width: 860px;
+    margin: 0 auto;
+}
+.small-gallery-card {
+    width: 100%;
+    max-width: 170px;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 3px solid rgba(0,160,224,0.6);
+    transition: all 0.3s ease;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+    cursor: pointer;
+    position: relative;
+    background: #fff;
+}
+.small-gallery-card::after {
+    content: "\f0e6";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    color: white;
+    background: rgba(0,100,160,0);
+    transition: 0.25s;
+    border-radius: 18px;
+    pointer-events: none;
+}
+.small-gallery-card:hover::after {
+    background: rgba(0,60,100,0.6);
+}
+.small-gallery-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #ffaa33;
+    box-shadow: 0 18px 32px rgba(0,0,0,0.3);
+}
+.small-gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* ==================== LIGHTBOX ==================== */
+.lightbox-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,5,20,0.94);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(12px);
+    animation: fadeInOverlay 0.25s ease;
+    padding: 16px;
+}
+.lightbox-overlay.active { display: flex; }
+@keyframes fadeInOverlay {
+    from { opacity: 0; } to { opacity: 1; }
+}
+.lightbox-inner {
+    position: relative;
+    max-width: 90vw;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: popIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to   { transform: scale(1);   opacity: 1; }
+}
+.lightbox-inner img {
+    max-width: 88vw;
+    max-height: 75vh;
+    border-radius: 20px;
+    object-fit: contain;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    border: 3px solid rgba(255,170,51,0.6);
+    display: block;
+}
+.lightbox-close {
+    position: absolute;
+    top: -16px;
+    left: -16px;
+    width: 40px;
+    height: 40px;
+    background: #ffaa33;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: white;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    transition: 0.2s;
+    z-index: 2;
+    border: none;
+}
+.lightbox-close:hover {
+    background: #e68a00;
+    transform: scale(1.1) rotate(90deg);
+}
+.lightbox-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.lightbox-btn {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,170,51,0.6);
+    color: white;
+    border-radius: 50px;
+    padding: 7px 20px;
+    cursor: pointer;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.lightbox-btn:hover {
+    background: #ffaa33;
+    border-color: #ffaa33;
+    transform: scale(1.05);
+}
+.lightbox-btn i { color: #ffaa33; transition: 0.2s; }
+.lightbox-btn:hover i { color: white; }
+.lightbox-counter {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+    margin-top: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ==================== AI CARD ==================== */
+.ai-section {
+    margin: 2rem auto;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 15px;
+}
+.ai-card {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-radius: 40px;
+    padding: clamp(1.2rem, 4vw, 2rem);
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    margin: 0 auto;
+}
+.ai-card:hover {
+    transform: translateY(-6px);
+    border: 1px solid rgba(255,170,51,0.5);
+}
+.ai-card i { color: #ffaa33 !important; }
+.ai-card h4 {
+    font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+    font-weight: 900;
+}
+.ai-card p { font-size: clamp(0.9rem, 2.5vw, 1.1rem); }
+.btn-outline-custom {
+    border: 2px solid #ffaa33;
+    color: #ffaa33;
+    border-radius: 40px;
+    padding: 8px 22px;
+    font-weight: 700;
+    transition: 0.2s;
+    background: transparent;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+}
+.btn-outline-custom i { color: #ffaa33; }
+.btn-outline-custom:hover {
+    background: #ffaa33;
+    color: white;
+    transform: translateY(-3px);
+}
+.btn-outline-custom:hover i { color: white; }
+
+/* ==================== FOOTER ==================== */
+.footer-dark {
+    background: #f3f3f5;
+    margin-top: 40px;
+    padding: 25px 15px 20px;
+    border-top: 1px solid rgba(0,160,224,0.4);
+    text-align: center;
+    color: #04537a;
+}
+.footer-dark i { margin-left: 5px; color: #ffaa33 !important; }
+[dir="ltr"] .footer-dark i { margin-left: 0; margin-right: 5px; }
+.footer-dark a {
+    color: #09577e;
+    text-decoration: none;
+    margin: 0 6px;
+    transition: 0.3s;
+}
+.footer-dark a:hover { color: #ffaa33; text-decoration: underline; }
+.footer-dark p { font-size: clamp(0.85rem, 2.5vw, 1rem); margin-bottom: 6px; }
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+.designed-by-badge {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    display: inline-block;
+    background: #1a1a2e;
+    padding: 6px 18px;
+    border-radius: 40px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.6);
+    border: 1px solid #333a5c;
+    margin-top: 16px;
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    body { padding-top: 80px; }
+    .navbar-custom .nav-link {
+        padding: 6px 12px !important;
+        font-size: 0.82rem;
+        gap: 6px;
+    }
+    .navbar-nav { margin-right: 0; }
+}
+
+@media (max-width: 768px) {
+    body { padding-top: 72px; }
+    .circular-board { width: 150px; height: 150px; }
+    .small-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .small-gallery-card { max-width: 140px; }
+    .navbar-collapse {
+        background: rgba(255,255,250,0.98);
+        border-radius: 16px;
+        margin-top: 8px;
+        padding: 10px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    .navbar-nav { gap: 6px; }
+    .navbar-custom .nav-link { margin: 0; }
+    .hero-sub { font-size: 0.82rem; padding: 6px 14px; }
+    .apply-btn-hero { padding: 10px 22px; }
+    .card-tech { padding: 1rem 0.8rem !important; }
+    .ai-card { border-radius: 28px; }
+}
+
+@media (max-width: 480px) {
+    .circular-board { width: 130px; height: 130px; }
+    .small-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .small-gallery-card { max-width: 130px; }
+    .hero-sub { flex-direction: column; gap: 4px; }
+    .lightbox-btn { padding: 6px 14px; font-size: 0.82rem; }
+}
+
+/* LTR overrides */
+[dir="ltr"] .navbar-nav { margin-right: 0; margin-left: auto; }
+[dir="ltr"] .navbar-brand { margin-left: 0; margin-right: 0; }
+[dir="ltr"] .hero-sub { direction: ltr; }
+[dir="ltr"] .animated-slide { animation: slideHorizontalLTR 2.5s infinite ease-in-out; }
+@keyframes slideHorizontalLTR {
+    0%   { transform: translateX(0); }
+    50%  { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== Lightbox Modal ==================== -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+    <div class="lightbox-inner">
+        <button class="lightbox-close" id="lightboxClose" aria-label="إغلاق"><i class="fas fa-times"></i></button>
+        <img src="" alt="صورة مكبرة" id="lightboxImg">
+        <div class="lightbox-nav">
+            <button class="lightbox-btn" id="lightboxPrev"><i class="fas fa-chevron-right"></i> <span id="lbPrevText">السابق</span></button>
+            <button class="lightbox-btn" id="lightboxNext"><span id="lbNextText">التالي</span> <i class="fas fa-chevron-left"></i></button>
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+</div>
+
+<!-- ==================== النافبار ==================== -->
+<nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+<div class="container">
+<a class="navbar-brand d-flex align-items-center" href="index.html">
+<img src="image.png" alt="شعار المعهد" class="logo-img">
+</a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link active" href="index.html" id="navHome"><i class="fas fa-home"></i> <span>الرئيسية</span></a></li>
+<li class="nav-item"><a class="nav-link" href="apply.html" id="navApply"><i class="fas fa-edit"></i> <span>التقديم</span></a></li>
+<li class="nav-item"><a class="nav-link" href="advantage.html" id="navAdv"><i class="fas fa-gem"></i> <span>المزايا</span></a></li>
+<li class="nav-item"><a class="nav-link" href="department.html" id="navDept"><i class="fas fa-layer-group"></i> <span>الأقسام</span></a></li>
+<li class="nav-item"><a class="nav-link" href="about.html" id="navAbout"><i class="fas fa-info-circle"></i> <span>من نحن</span></a></li>
+<li class="nav-item"><a class="nav-link" href="contactus.html" id="navContact"><i class="fas fa-phone-alt"></i> <span>تواصل معنا</span></a></li>
+<li class="nav-item"><a class="nav-link" href="faq.html" id="navFAQ"><i class="fas fa-question-circle"></i> <span>الاسئلة الشائعة</span></a></li>
+</ul>
+</div>
+<div class="lang-switch" id="langToggle" role="button" tabindex="0" aria-label="Switch language"><i class="fas fa-globe"></i> English</div>
+</div>
+</nav>
+
+<!-- ==================== Hero ==================== -->
+<div class="container hero-section">
+    <div data-aos="fade-up" data-aos-duration="1000" style="text-align: center; width:100%;">
+        <div class="circular-board">
+            <img src="image.png" alt="شعار المعهد التكنولوجي" class="circular-logo-img">
+        </div>
+        <h1 class="hero-title"><span id="heroTitle1">المعهد التكنولوجي</span> <span id="heroTitle2" style="color:#88ccff;">بالأقصر</span></h1>
+        <p class="hero-sub" id="heroSub">
+            <i class="fas fa-graduation-cap"></i>
+            <span class="animated-slide" id="heroSubText">شهادات حكومية معتمدة | تقسيط بدون فوائد | قبول 50% للثانوية والدبلومات</span>
+        </p>
+        <div style="display: flex; justify-content: center;">
+            <a href="apply.html" class="apply-btn-hero mt-2" id="heroBtn">
+                <i class="fas fa-paper-plane"></i>
+                <span id="heroBtnText">قدّم الآن للتسجيل</span>
+                <i class="fas fa-arrow-left" id="heroBtnArrow"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== البطاقات ==================== -->
+<div class="container mt-3">
+    <div class="row g-4">
+        <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-tech p-4 h-100 text-center">
+                <i class="fas fa-chalkboard-user"></i>
+                <h5 id="card1Title">دراسة <strong class="bold-italic">مباشر أو أونلاين</strong></h5>
+                <p id="card1Text">احضر <strong>بالمعهد</strong> أو ادرس من المنزل عبر <em>منصة تعليمية متطورة</em> بأحدث تقنيات البرمجة.</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="card-tech p-4 h-100 text-center">
+                <i class="fas fa-certificate"></i>
+                <h5 id="card2Title">شهادة <strong class="bold-italic">حكومية</strong></h5>
+                <p id="card2Text"><strong>بإشراف جامعة حكومية</strong> وتغيير المهنة بالبطاقة الشخصية – اعتماد <em>رسمي ومعترف به</em>.</p>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-12" data-aos="fade-up" data-aos-delay="300">
+            <div class="card-tech p-4 h-100 text-center">
+                <i class="fas fa-hand-holding-usd"></i>
+                <h5 id="card3Title">تقسيط <strong class="bold-italic">ميسر بدون فوائد</strong></h5>
+                <p id="card3Text"><em>مصروفات رمزية للجميع</em> مع نظام أقساط مرن يناسب الجميع، <strong>لا للفوائد</strong> نعم للتعليم.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== معرض آراء الطلاب ==================== -->
+<div class="small-gallery" data-aos="fade-up">
+    <div class="container">
+        <div class="gallery-title">
+            <h2><i class="fas fa-comment-dots"></i> <span id="galleryTitle">آراء الطلاب</span></h2>
+        </div>
+        <div class="small-gallery-grid" id="smallGalleryGrid"></div>
+    </div>
+</div>
+
+<!-- ==================== AI Card ==================== -->
+<div class="ai-section" data-aos="fade-up" data-aos-delay="400">
+    <div class="ai-card">
+        <i class="fas fa-brain fa-2x mb-2"></i>
+        <h4 style="font-weight:900; color:#0a5f8a;" id="aiTitle">
+            تخصصات <strong style="font-style:italic; color:#c96f0e;">الذكاء الاصطناعي</strong> و <strong style="font-style:italic;">البرمجة الحديثة</strong>
+        </h4>
+        <p class="mt-2" style="color:#2a6285;" id="aiText">
+            انضم إلى <strong>ثورة التكنولوجيا</strong> في <em>صعيد مصر</em> – <strong>تعلّم بايثون، الذكاء الاصطناعي، الأمن السيبراني، وتطوير الويب</strong> بشهادات معتمدة من وزارة التعليم العالي. <em>المستقبل يبدأ من الأقصر</em>
+        </p>
+        <a href="department.html" class="btn-outline-custom mt-2" id="aiBtn">
+            <i class="fas fa-microchip"></i>
+            <span id="aiBtnText">اكتشف الأقسام</span>
+            <i class="fas fa-arrow-left" id="aiBtnArrow"></i>
+        </a>
+    </div>
+</div>
+
+<!-- ==================== Footer ==================== -->
+<footer class="footer-dark text-center">
+    <div class="container">
+        <p id="footerAddr"><i class="fas fa-map-marker-alt"></i> <strong>الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong></p>
+        <p><i class="fas fa-phone"></i> <strong>01550464202</strong> &nbsp; <i class="fab fa-whatsapp"></i> <strong>01017800290</strong> &nbsp; <a href="https://www.facebook.com/Luxor.Institute" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a></p>
+        <div style="margin-top:16px; display:flex; justify-content:center;">
+            <div class="designed-by-badge">
+                <span style="color:#ff3333; font-size:1.2rem; animation:heartbeat 1s ease infinite; display:inline-block;">🎓♥</span>
+                <span style="color:#4a90e2; font-weight:bold;"> Designed by </span>
+                <span style="color:#ffaa33;">Tech Geeks</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 800, once: true });
+
+/* ===== Gallery ===== */
+const studentImages = ["1.jpeg","2.jpeg","3.jpeg","5.jpeg","6.jpeg","7.jpeg","8.jpeg","13.jpeg"];
+let currentImageIndex = 0;
+
+const smallGalleryGrid = document.getElementById('smallGalleryGrid');
+if (smallGalleryGrid) {
+    studentImages.forEach((imgUrl, index) => {
+        const card = document.createElement('div');
+        card.className = 'small-gallery-card';
+        card.setAttribute('data-aos', 'fade-up');
+        card.setAttribute('data-index', index);
+        const img = document.createElement('img');
+        img.src = imgUrl;
+        img.alt = "رأي طالب";
+        img.loading = "lazy";
+        img.onerror = function() {
+            this.onerror = null;
+            this.src = "https://placehold.co/300x300?text=Photo";
+        };
+        card.appendChild(img);
+        card.addEventListener('click', () => openLightbox(index));
+        smallGalleryGrid.appendChild(card);
+    });
+}
+
+/* ===== Lightbox ===== */
+const overlay   = document.getElementById('lightboxOverlay');
+const lbImg     = document.getElementById('lightboxImg');
+const lbClose   = document.getElementById('lightboxClose');
+const lbPrev    = document.getElementById('lightboxPrev');
+const lbNext    = document.getElementById('lightboxNext');
+const lbCounter = document.getElementById('lightboxCounter');
+
+function openLightbox(index) {
+    currentImageIndex = index;
+    showImage(currentImageIndex);
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+}
+function showImage(index) {
+    lbImg.style.opacity = '0';
+    lbImg.style.transition = 'opacity 0.2s';
+    setTimeout(() => {
+        lbImg.src = studentImages[index];
+        lbImg.onerror = function() { this.src = "https://placehold.co/800x600?text=Photo"; };
+        lbImg.style.opacity = '1';
+    }, 180);
+    lbCounter.textContent = `${index + 1} / ${studentImages.length}`;
+}
+lbClose.addEventListener('click', closeLightbox);
+overlay.addEventListener('click', (e) => { if (e.target === overlay) closeLightbox(); });
+lbPrev.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex - 1 + studentImages.length) % studentImages.length;
+    showImage(currentImageIndex);
+});
+lbNext.addEventListener('click', () => {
+    currentImageIndex = (currentImageIndex + 1) % studentImages.length;
+    showImage(currentImageIndex);
+});
+document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('active')) return;
+    if (e.key === 'Escape')     closeLightbox();
+    if (e.key === 'ArrowLeft')  { currentImageIndex = (currentImageIndex + 1) % studentImages.length; showImage(currentImageIndex); }
+    if (e.key === 'ArrowRight') { currentImageIndex = (currentImageIndex - 1 + studentImages.length) % studentImages.length; showImage(currentImageIndex); }
+});
+
+/* ===== Translation ===== */
+const translations = {
+    ar: {
+        dir: 'rtl', lang: 'ar',
+        pageTitle: 'المعهد التكنولوجي بالأقصر | الرئيسية',
+        langBtn: '<i class="fas fa-globe"></i> English',
+        navHome: 'الرئيسية', navApply: 'التقديم', navAdv: 'المزايا',
+        navDept: 'الأقسام', navAbout: 'من نحن', navContact: 'تواصل معنا', navFAQ: 'الاسئلة الشائعة',
+        heroTitle1: 'المعهد التكنولوجي', heroTitle2: 'بالأقصر',
+        heroSubText: 'شهادات حكومية معتمدة | تقسيط بدون فوائد | قبول 50% للثانوية والدبلومات',
+        heroBtnText: 'قدّم الآن للتسجيل', heroBtnArrow: 'fas fa-arrow-left',
+        card1Title: 'دراسة <strong class="bold-italic">مباشر أو أونلاين</strong>',
+        card1Text: 'احضر <strong>بالمعهد</strong> أو ادرس من المنزل عبر <em>منصة تعليمية متطورة</em> بأحدث تقنيات البرمجة.',
+        card2Title: 'شهادة <strong class="bold-italic">حكومية</strong>',
+        card2Text: '<strong>بإشراف جامعة حكومية</strong> وتغيير المهنة بالبطاقة الشخصية – اعتماد <em>رسمي ومعترف به</em>.',
+        card3Title: 'تقسيط <strong class="bold-italic">ميسر بدون فوائد</strong>',
+        card3Text: '<em>مصروفات رمزية للجميع</em> مع نظام أقساط مرن يناسب الجميع، <strong>لا للفوائد</strong> نعم للتعليم.',
+        galleryTitle: 'آراء الطلاب',
+        aiTitle: 'تخصصات <strong style="font-style:italic;color:#c96f0e;">الذكاء الاصطناعي</strong> و <strong style="font-style:italic;">البرمجة الحديثة</strong>',
+        aiText: 'انضم إلى <strong>ثورة التكنولوجيا</strong> في <em>صعيد مصر</em> – <strong>تعلّم بايثون، الذكاء الاصطناعي، الأمن السيبراني، وتطوير الويب</strong> بشهادات معتمدة من وزارة التعليم العالي. <em>المستقبل يبدأ من الأقصر</em>',
+        aiBtnText: 'اكتشف الأقسام', aiBtnArrow: 'fas fa-arrow-left',
+        footerAddr: '<i class="fas fa-map-marker-alt"></i> <strong>الأقصر - المنشية أحمد عرابي بجوار مسجد صلاح الدين</strong>',
+        lbPrev: 'السابق', lbNext: 'التالي',
+        logoAlt: 'شعار المعهد'
+    },
+    en: {
+        dir: 'ltr', lang: 'en',
+        pageTitle: 'Luxor Technological Institute | Home',
+        langBtn: '<i class="fas fa-globe"></i> العربية',
+        navHome: 'Home', navApply: 'Apply', navAdv: 'Advantages',
+        navDept: 'Departments', navAbout: 'About Us', navContact: 'Contact', navFAQ: 'FAQ',
+        heroTitle1: 'Technological Institute', heroTitle2: 'in Luxor',
+        heroSubText: 'Government Accredited Certificates | Interest-Free Installments | 50% Acceptance for High School & Diplomas',
+        heroBtnText: 'Apply Now', heroBtnArrow: 'fas fa-arrow-right',
+        card1Title: 'Study <strong class="bold-italic">On-Campus or Online</strong>',
+        card1Text: 'Attend at the institute or study from home via an <em>advanced educational platform</em> using the <strong>latest programming technologies</strong>.',
+        card2Title: '<strong class="bold-italic">Government</strong> Certificate',
+        card2Text: 'Under the supervision of a <strong>government university</strong> – officially recognized accreditation, change your profession on your national ID.',
+        card3Title: 'Easy <strong class="bold-italic">Interest-Free</strong> Installments',
+        card3Text: '<em>Affordable fees for everyone</em> with a flexible installment system. <strong>No interest</strong> – yes to education.',
+        galleryTitle: "Students' Opinions",
+        aiTitle: '<strong style="font-style:italic;color:#c96f0e;">AI</strong> & <strong style="font-style:italic;">Modern Programming</strong> Specializations',
+        aiText: 'Join the <strong>technology revolution</strong> in <em>Upper Egypt</em> – Learn Python, AI, Cybersecurity, and Web Development with certificates accredited by the Ministry of Higher Education. <em>The future starts from Luxor ✨</em>',
+        aiBtnText: 'Explore Departments', aiBtnArrow: 'fas fa-arrow-right',
+        footerAddr: '<i class="fas fa-map-marker-alt"></i> <strong>Luxor - Al-Manshia, Ahmed Orabi St. next to Salah El-Din Mosque</strong>',
+        lbPrev: 'Previous', lbNext: 'Next',
+        logoAlt: 'Institute Logo'
+    }
+};
+
+let currentLang = 'ar';
+
+function updateLanguage() {
+    const t = translations[currentLang];
+    const html = document.documentElement;
+
+    // Direction & lang
+    html.setAttribute('dir', t.dir);
+    html.setAttribute('lang', t.lang);
+    document.title = t.pageTitle;
+
+    // Navbar links (preserve icon + update text)
+    const navItems = { navHome:'home', navApply:'edit', navAdv:'gem', navDept:'layer-group', navAbout:'info-circle', navContact:'phone-alt', navFAQ:'question-circle' };
+    const navKeys  = { navHome:'navHome', navApply:'navApply', navAdv:'navAdv', navDept:'navDept', navAbout:'navAbout', navContact:'navContact', navFAQ:'navFAQ' };
+    const faIcons  = { navHome:'fa-home', navApply:'fa-edit', navAdv:'fa-gem', navDept:'fa-layer-group', navAbout:'fa-info-circle', navContact:'fa-phone-alt', navFAQ:'fa-question-circle' };
+
+    Object.keys(navKeys).forEach(key => {
+        const el = document.getElementById(key);
+        if (el) {
+            const icon = faIcons[key];
+            el.innerHTML = `<i class="fas ${icon}"></i> <span>${t[key]}</span>`;
+        }
+    });
+
+    // Lang button
+    document.getElementById('langToggle').innerHTML = t.langBtn;
+
+    // Hero
+    document.getElementById('heroTitle1').innerText = t.heroTitle1;
+    document.getElementById('heroTitle2').innerText = t.heroTitle2;
+    document.getElementById('heroSubText').innerText = t.heroSubText;
+    document.getElementById('heroBtnText').innerText = t.heroBtnText;
+    const arrowEl = document.getElementById('heroBtnArrow');
+    if (arrowEl) arrowEl.className = t.heroBtnArrow;
+
+    // Cards
+    document.getElementById('card1Title').innerHTML = t.card1Title;
+    document.getElementById('card1Text').innerHTML  = t.card1Text;
+    document.getElementById('card2Title').innerHTML = t.card2Title;
+    document.getElementById('card2Text').innerHTML  = t.card2Text;
+    document.getElementById('card3Title').innerHTML = t.card3Title;
+    document.getElementById('card3Text').innerHTML  = t.card3Text;
+
+    // Gallery
+    const galEl = document.getElementById('galleryTitle');
+    if (galEl) galEl.innerText = t.galleryTitle;
+
+    // AI section
+    document.getElementById('aiTitle').innerHTML = t.aiTitle;
+    document.getElementById('aiText').innerHTML  = t.aiText;
+    document.getElementById('aiBtnText').innerText = t.aiBtnText;
+    const aiBtnArrow = document.getElementById('aiBtnArrow');
+    if (aiBtnArrow) aiBtnArrow.className = t.aiBtnArrow;
+
+    // Footer
+    document.getElementById('footerAddr').innerHTML = t.footerAddr;
+
+    // Lightbox buttons
+    const lbPrevText = document.getElementById('lbPrevText');
+    const lbNextText = document.getElementById('lbNextText');
+    if (lbPrevText) lbPrevText.innerText = t.lbPrev;
+    if (lbNextText) lbNextText.innerText = t.lbNext;
+
+    // Logo alt
+    document.querySelectorAll('.logo-img, .circular-logo-img').forEach(img => {
+        img.alt = t.logoAlt;
+    });
+
+    // Navbar margin fix for LTR
+    const navbarNav = document.querySelector('.navbar-nav');
+    if (navbarNav) {
+        if (currentLang === 'en') {
+            navbarNav.style.marginRight = '0';
+            navbarNav.style.marginLeft = 'auto';
+        } else {
+            navbarNav.style.marginRight = 'auto';
+            navbarNav.style.marginLeft = '0';
+        }
+    }
+}
+
+// Lang toggle click & keyboard
+const langToggle = document.getElementById('langToggle');
+langToggle.addEventListener('click', () => {
+    currentLang = currentLang === 'ar' ? 'en' : 'ar';
+    updateLanguage();
+});
+langToggle.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        currentLang = currentLang === 'ar' ? 'en' : 'ar';
+        updateLanguage();
+    }
+});
+
+// Init
+updateLanguage();
+</script>
+</body>
+</html>
